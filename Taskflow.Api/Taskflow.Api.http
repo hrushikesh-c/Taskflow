@@ -1,6 +1,6 @@
-@Taskflow.Api_HostAddress = http://localhost:5130
+@Taskflow_HostAddress = http://localhost:5130
 
-//GET {{Taskflow.Api_HostAddress}}/api/taskflow
-//Accept: application/json
+GET {{Taskflow_HostAddress}}/api/projects
+Accept: application/json
 
 ###
