@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Taskflow.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3dd873bf8fb75959e6413bded844844d264f18b8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b9a0a23bfffa87d555559e829449527a9b6bec7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Taskflow.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Taskflow.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
