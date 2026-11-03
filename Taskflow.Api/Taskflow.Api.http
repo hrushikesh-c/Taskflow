@@ -1,9 +1,13 @@
 @TaskFlow_HostAddress = https://localhost:7190
 
+### Get all projects
+GET {{TaskFlow_HostAddress}}/api/projects
+Accept: application/json
+
+### Get all projects with correlation ID
 GET {{TaskFlow_HostAddress}}/api/projects
 X-Correlation-ID: 11111111-1111-1111-1111-111111111111
 Accept: application/json
 
-###
-GET {{TaskFlow_HostAddress}}/api/projects
-Accept: application/json
+### Test exception handling
+GET {{TaskFlow_HostAddress}}/api/projects/test-error

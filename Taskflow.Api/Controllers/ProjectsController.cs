@@ -25,5 +25,11 @@ namespace Taskflow.Api.Controllers
                 }
             });
         }
+
+        [HttpGet("test-error")]
+        public IActionResult TestError()
+        {
+            throw new InvalidOperationException("Something went wrong while processing the project.");
+        }
     }
 }
