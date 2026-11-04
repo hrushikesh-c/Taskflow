@@ -1,0 +1,34 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+tab_width = 4
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# Braces on new lines
+csharp_new_line_before_open_brace = all
+
+# Object initializers
+csharp_new_line_before_members_in_object_initializers = true
+
+# Formatting
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_indent_labels = flush_left
+
+# Preserve consistent block formatting
+csharp_preserve_single_line_blocks = false
+csharp_preserve_single_line_statements = false
+
+[*.json]
+indent_style = space
+indent_size = 2
