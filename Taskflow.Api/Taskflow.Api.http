@@ -11,3 +11,38 @@ Accept: application/json
 
 ### Test exception handling
 GET {{TaskFlow_HostAddress}}/api/projects/test-error
+
+
+
+### 1. Get all projects
+GET {{TaskFlow_HostAddress}}/api/projects
+
+###
+
+### 2. Get project by ID
+GET {{TaskFlow_HostAddress}}/api/projects/10
+
+###
+
+### 3. Invalid ID - should not match the constrained route
+GET {{TaskFlow_HostAddress}}/api/projects/abc
+
+###
+
+### 4. Search using query parameter
+GET {{TaskFlow_HostAddress}}/api/projects/search?status=Active
+
+###
+
+### 5. Pagination parameters
+GET {{TaskFlow_HostAddress}}/api/projects/paginated?page=2&pageSize=20
+
+###
+
+### 6. Get projects by status
+GET {{TaskFlow_HostAddress}}/api/projects/status/Active
+
+###
+
+### 7. Invalid status route
+GET {{TaskFlow_HostAddress}}/api/projects/status/123

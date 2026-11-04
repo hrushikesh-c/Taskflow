@@ -15,7 +15,7 @@ public class CorrelationIdMiddleware
 
         string correlationId;
 
-        if(Guid.TryParse(context.Request.Headers[headerName], out var existingId))
+        if (Guid.TryParse(context.Request.Headers[headerName], out var existingId))
         {
             correlationId = existingId.ToString("N");
         }
@@ -38,5 +38,5 @@ public class CorrelationIdMiddleware
         });
 
         await _next(context);
-    }   
+    }
 }
