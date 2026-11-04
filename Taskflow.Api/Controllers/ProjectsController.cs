@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Taskflow.Api.Services.Interfaces;
 
 namespace Taskflow.Api.Controllers
 {
@@ -6,84 +7,18 @@ namespace Taskflow.Api.Controllers
     [Route("api/[controller]")]
     public class ProjectsController : ControllerBase
     {
-        private static readonly List<object> Projects = new()
-        {
-            new
-            {
-                Id = 1,
-                Name = "Taskflow API",
-                Status = "Active"
-            },
-            new
-            {
-                Id = 2,
-                Name = "Taskflow Web",
-                Status = "Planning"
-            },
-            new
-            {
-                Id = 3,
-                Name = "Taskflow Mobile",
-                Status = "Active"
-            }
-        };
+        private readonly IProjectService _projectService;
 
-        [HttpGet("test-error")]
-        public IActionResult TestError()
+        public ProjectsController(IProjectService projectService)
         {
-            throw new InvalidOperationException("Something went wrong while processing the project.");
+            _projectService = projectService;
         }
 
-        // GET: api/projects
         [HttpGet]
-        public IActionResult GetProjects()
+        public IActionResult GetAll()
         {
-            return Ok(Projects);
-        }
-
-        // GET: api/projects/{id}
-        [HttpGet("{id:int:min(1)}")]
-        public IActionResult GetProject(int id)
-        {
-            return Ok(new
-            {
-                Id = id,
-                Name = $"Project {id}"
-            });
-        }
-
-        // GET: api/projects/search?status=Active
-        [HttpGet("search")]
-        public IActionResult Search([FromQuery] string status)
-        {
-            return Ok(new
-            {
-                SearchStatus = status,
-                Results = Projects
-            });
-        }
-
-        // GET: api/projects/paginated?page=1&pageSize=10
-        [HttpGet("paginated")]
-        public IActionResult GetPaginated([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
-        {
-            return Ok(new
-            {
-                Page = page,
-                PageSize = pageSize,
-                Results = Projects
-            });
-        }
-
-        // GET: api/projects/status/Active
-        [HttpGet("status/{status:alpha}")]
-        public IActionResult GetProjectsByStatus(string status)
-        {
-            return Ok(new
-            {
-                Status = status,
-                Results = Projects
-            });
+            var projects = _projectService.GetAll();
+            return Ok(projects);
         }
     }
 }
