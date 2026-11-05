@@ -46,3 +46,28 @@ GET {{TaskFlow_HostAddress}}/api/projects/status/Active
 
 ### 7. Invalid status route
 GET {{TaskFlow_HostAddress}}/api/projects/status/123
+
+
+
+
+### Get all projects
+GET https://localhost:7190/api/projects
+
+### Get existing project
+GET https://localhost:7190/api/projects/1
+
+### Get non-existing project
+GET https://localhost:7190/api/projects/999
+
+### Create project
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "TaskFlow Notifications",
+    "description": "Notification management module",
+    "status": "Planning"
+}
+
+### Get the newly created project
+GET https://localhost:7190/api/projects/4
