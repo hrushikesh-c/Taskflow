@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Taskflow.Api.DTOs.Projects;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -15,35 +16,82 @@ namespace Taskflow.Api.Controllers
             _projectService = projectService;
         }
 
+
+        // GET: api/projects
         [HttpGet]
-        public IActionResult GetAll()
+        public ActionResult<List<ProjectResponse>> GetAll([FromQuery] string? status)
         {
             var projects = _projectService.GetAll();
-            return Ok(projects);
+
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                projects = projects.Where(project => project.Status.Equals(status, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            var response = projects.Select(project => new ProjectResponse
+            {
+                Id = project.Id,
+                Name = project.Name,
+                Description = project.Description,
+                Status = project.Status,
+                CreatedAtUtc = project.CreatedAtUtc
+            }).ToList();
+
+            return Ok(response);
         }
 
+
+        // GET: api/projects/{id}
         [HttpGet("{id:int:min(1)}")]
-        public IActionResult GetById(int id)
+        public ActionResult<ProjectResponse> GetById([FromRoute] int id)
         {
             var project = _projectService.GetById(id);
             if (project is null)
             {
                 return NotFound();
             }
-            return Ok(project);
+
+            var response = new ProjectResponse
+            {
+                Id = project.Id,
+                Name = project.Name,
+                Description = project.Description,
+                Status = project.Status,
+                CreatedAtUtc = project.CreatedAtUtc
+            };
+            return Ok(response);
         }
 
+
+        // POST: api/projects
         [HttpPost]
-        public IActionResult Create(Project project)
+        public ActionResult<ProjectResponse> Create([FromBody] CreateProjectRequest request)
         {
+            var project = new Project
+            {
+                Name = request.Name,
+                Description = request.Description,
+                Status = request.Status
+            };
+
             var createdProject = _projectService.Create(project);
+
+            var response = new ProjectResponse
+            {
+                Id = createdProject.Id,
+                Name = createdProject.Name,
+                Description = createdProject.Description,
+                Status = createdProject.Status,
+                CreatedAtUtc = createdProject.CreatedAtUtc
+            };
+
             return CreatedAtAction(
                 nameof(GetById),
                 new
                 {
-                    id = createdProject.Id
+                    id = response.Id
                 },
-                createdProject);
+                response);
         }
     }
 }

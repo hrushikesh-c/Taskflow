@@ -71,3 +71,64 @@ Content-Type: application/json
 
 ### Get the newly created project
 GET https://localhost:7190/api/projects/4
+
+
+
+
+### Create Project
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "TaskFlow Notifications",
+    "description": "Notification management module",
+    "status": "Planning"
+}
+
+### Attempt Overposting
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "id": 999,
+    "name": "Security Test Project",
+    "description": "Testing server managed properties",
+    "status": "Planning",
+    "createdAtUtc": "2020-01-01T00:00:00Z"
+}
+
+
+
+### Get All Projects
+GET https://localhost:7190/api/projects
+Accept: application/json
+
+### Filter Projects - Planning
+GET https://localhost:7190/api/projects?status=Planning
+Accept: application/json
+
+### Filter Projects - Active
+GET https://localhost:7190/api/projects?status=Active
+Accept: application/json
+
+### Filter Projects - Lowercase
+GET https://localhost:7190/api/projects?status=planning
+Accept: application/json
+
+### Filter Projects - Non Existing Status
+GET https://localhost:7190/api/projects?status=Completed
+Accept: application/json
+
+### Header Binding - Custom Header
+GET https://localhost:7190/api/projects/client-info
+X-Client-Version: 2.1
+Accept: application/json
+
+### Header Binding - Different Version
+GET https://localhost:7190/api/projects/client-info
+X-Client-Version: 3.0
+Accept: application/json
+
+### Header Binding - Missing Header
+GET https://localhost:7190/api/projects/client-info
+Accept: application/json
