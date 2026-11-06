@@ -287,3 +287,16 @@ Content-Type: application/json
     "description": "Updated description",
     "status": "Active"
 }
+
+
+
+
+### Delete an existing project
+DELETE https://localhost:7190/api/projects/1
+
+### Delete a nonexistent project
+DELETE https://localhost:7190/api/projects/999
+
+### Get all projects
+GET https://localhost:7190/api/projects
+Accept: application/json

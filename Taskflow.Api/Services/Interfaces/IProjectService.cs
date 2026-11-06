@@ -11,4 +11,6 @@ public interface IProjectService
     Project Create(Project project);
 
     Project? Update(int id, Project updatedProject);
+
+    bool Delete(int id);
 }

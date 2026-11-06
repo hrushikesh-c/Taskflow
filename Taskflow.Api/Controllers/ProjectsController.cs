@@ -123,5 +123,19 @@ namespace Taskflow.Api.Controllers
 
             return Ok(response);
         }
+
+
+        // DELETE: api/projects/{id}
+        [HttpDelete("{id:int}")]
+        public ActionResult<bool> Delete([FromRoute] int id)
+        {
+            var isDeleted = _projectService.Delete(id);
+            if (!isDeleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+        }
     }
 }
