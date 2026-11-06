@@ -99,6 +99,7 @@ Content-Type: application/json
 
 
 
+
 ### Get All Projects
 GET https://localhost:7190/api/projects
 Accept: application/json
@@ -132,3 +133,96 @@ Accept: application/json
 ### Header Binding - Missing Header
 GET https://localhost:7190/api/projects/client-info
 Accept: application/json
+
+
+
+### Validation - Missing Name
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "description": "Testing missing project name",
+    "status": "Planning"
+}
+
+### Validation - Null Name
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": null,
+    "description": "Testing null name",
+    "status": "Planning"
+}
+
+### Validation - Empty Name
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "",
+    "description": "Testing empty name",
+    "status": "Planning"
+}
+
+### Validation - Whitespace Name
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "   ",
+    "description": "Testing whitespace name",
+    "status": "Planning"
+}
+
+### Validation - Name Too Long
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "This is a deliberately very long project name that exceeds the maximum allowed length of one hundred characters and should fail validation.",
+    "description": "Testing maximum length",
+    "status": "Planning"
+}
+
+### Validation - Description Too Long
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "Valid Project",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Ut sed sepius et clarior, ita utique in animo manebit. Nam aliquando evenit ut eorum, quae scripta sunt, radices altius infigantur. Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam. Maecenas fermentum jkjgepugh;aj;aghhiguwhgehpghewgheiwihgioewhgihewpgihewhgewhgihiewguhewuihgiuewhgiphewgphuewipuhguipewrhguiphewghewhghewipuhggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggpuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "status": "Planning"
+}
+
+### Validation - Invalid Status
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "Invalid Status Project",
+    "description": "Testing invalid status",
+    "status": "Completed"
+}
+
+### Validation - Valid Request
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "TaskFlow Validation Project",
+    "description": "Testing successful request validation",
+    "status": "Planning"
+}
+
+### Validation - Attempt Overposting
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "id": 999,
+    "name": "Overposting Test",
+    "description": "Testing server managed fields",
+    "status": "Active",
+    "createdAtUtc": "2020-01-01T00:00:00Z"
+}
