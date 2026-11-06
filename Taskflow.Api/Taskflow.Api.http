@@ -226,3 +226,64 @@ Content-Type: application/json
     "status": "Active",
     "createdAtUtc": "2020-01-01T00:00:00Z"
 }
+
+
+
+
+### Update an existing project
+PUT https://localhost:7190/api/projects/1
+Content-Type: application/json
+
+{
+    "name": "TaskFlow Enterprise",
+    "description": "Enterprise project management API",
+    "status": "Active"
+}
+
+### Update a project that does not exist
+PUT https://localhost:7190/api/projects/999
+Content-Type: application/json
+
+{
+    "name": "Nonexistent Project",
+    "description": "This project does not exist",
+    "status": "Planning"
+}
+
+### Update with missing name
+PUT https://localhost:7190/api/projects/1
+Content-Type: application/json
+
+{
+    "description": "Updated description",
+    "status": "Active"
+}
+
+### Update with missing status
+PUT https://localhost:7190/api/projects/1
+Content-Type: application/json
+
+{
+    "name": "TaskFlow Enterprise",
+    "description": "Updated description"
+}
+
+### Update with invalid status
+PUT https://localhost:7190/api/projects/1
+Content-Type: application/json
+
+{
+    "name": "TaskFlow Enterprise",
+    "description": "Updated description",
+    "status": "Completed"
+}
+
+### Update with name exceeding 100 characters
+PUT https://localhost:7190/api/projects/1
+Content-Type: application/json
+
+{
+    "name": "This project name is deliberately made much longer than one hundred characters to test the validation rule and ensure the API rejects it",
+    "description": "Updated description",
+    "status": "Active"
+}

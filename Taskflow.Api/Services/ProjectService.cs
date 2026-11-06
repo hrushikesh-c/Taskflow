@@ -51,4 +51,19 @@ public class ProjectService : IProjectService
     {
         return _projects.FirstOrDefault(p => p.Id == id);
     }
+
+    public Project? Update(int id, Project updatedProject)
+    {
+        var existingProject = _projects.FirstOrDefault(p => p.Id == id);
+        if (existingProject is null)
+        {
+            return null;
+        }
+
+        existingProject.Name = updatedProject.Name;
+        existingProject.Description = updatedProject.Description;
+        existingProject.Status = updatedProject.Status;
+
+        return existingProject;
+    }
 }

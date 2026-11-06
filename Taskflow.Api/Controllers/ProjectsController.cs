@@ -93,5 +93,35 @@ namespace Taskflow.Api.Controllers
                 },
                 response);
         }
+
+
+        // PUT: api/projects/{id}
+        [HttpPut("{id:int}")]
+        public ActionResult<ProjectResponse> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
+        {
+            var projectToUpdate = new Project
+            {
+                Name = request.Name,
+                Description = request.Description,
+                Status = request.Status
+            };
+
+            var updatedProject = _projectService.Update(id, projectToUpdate);
+            if (updatedProject is null)
+            {
+                return NotFound();
+            }
+
+            var response = new ProjectResponse
+            {
+                Id = updatedProject.Id,
+                Name = updatedProject.Name,
+                Description = updatedProject.Description,
+                Status = updatedProject.Status,
+                CreatedAtUtc = updatedProject.CreatedAtUtc
+            };
+
+            return Ok(response);
+        }
     }
 }

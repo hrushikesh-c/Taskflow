@@ -9,4 +9,6 @@ public interface IProjectService
     Project? GetById(int id);
 
     Project Create(Project project);
+
+    Project? Update(int id, Project updatedProject);
 }
