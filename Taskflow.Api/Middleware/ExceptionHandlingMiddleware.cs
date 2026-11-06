@@ -42,8 +42,7 @@ public class ExceptionHandlingMiddleware
 
         context.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
-        var problemDetails = new ProblemDetails
-        {
+        var problemDetails = new ProblemDetails {
             Type = "about:blank",
             Title = "An unexpected error occurred!",
             Status = StatusCodes.Status500InternalServerError,
