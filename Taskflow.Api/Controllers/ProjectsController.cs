@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
@@ -19,7 +20,7 @@ public class ProjectsController : ControllerBase
 
     // GET: api/projects
     [HttpGet]
-    public ActionResult<List<ProjectResponse>> GetAll([FromQuery] string? status)
+    public ActionResult<ApiResponse<List<ProjectResponse>>> GetAll([FromQuery] string? status)
     {
         var projects = _projectService.GetAll();
 
@@ -36,18 +37,29 @@ public class ProjectsController : ControllerBase
             CreatedAtUtc = project.CreatedAtUtc
         }).ToList();
 
-        return Ok(response);
+        var apiResponse = new ApiResponse<List<ProjectResponse>> {
+            Success = true,
+            Message = "Projects retrieved successfully.",
+            Data = response
+        };
+
+        return Ok(apiResponse);
     }
 
 
     // GET: api/projects/{id}
     [HttpGet("{id:int:min(1)}")]
-    public ActionResult<ProjectResponse> GetById([FromRoute] int id)
+    public ActionResult<ApiResponse<ProjectResponse>> GetById([FromRoute] int id)
     {
         var project = _projectService.GetById(id);
         if (project is null)
         {
-            return NotFound();
+            var errorResponse = new ApiResponse<ProjectResponse> {
+                Success = false,
+                Message = "Project not found.",
+                Data = null
+            };
+            return NotFound(errorResponse);
         }
 
         var response = new ProjectResponse {
@@ -57,13 +69,20 @@ public class ProjectsController : ControllerBase
             Status = project.Status,
             CreatedAtUtc = project.CreatedAtUtc
         };
-        return Ok(response);
+
+        var apiResponse = new ApiResponse<ProjectResponse> {
+            Success = true,
+            Message = "Project retrieved successfully.",
+            Data = response
+        };
+
+        return Ok(apiResponse);
     }
 
 
     // POST: api/projects
     [HttpPost]
-    public ActionResult<ProjectResponse> Create([FromBody] CreateProjectRequest request)
+    public ActionResult<ApiResponse<ProjectResponse>> Create([FromBody] CreateProjectRequest request)
     {
         var project = new Project {
             Name = request.Name,
@@ -81,18 +100,22 @@ public class ProjectsController : ControllerBase
             CreatedAtUtc = createdProject.CreatedAtUtc
         };
 
+        var apiResponse = new ApiResponse<ProjectResponse> {
+            Success = true,
+            Message = "Project created successfully.",
+            Data = response
+        };
+
         return CreatedAtAction(
             nameof(GetById),
-            new {
-                id = response.Id
-            },
-            response);
+            new { id = response.Id },
+            apiResponse);
     }
 
 
     // PUT: api/projects/{id}
     [HttpPut("{id:int}")]
-    public ActionResult<ProjectResponse> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
+    public ActionResult<ApiResponse<ProjectResponse>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
     {
         var projectToUpdate = new Project {
             Name = request.Name,
@@ -103,7 +126,13 @@ public class ProjectsController : ControllerBase
         var updatedProject = _projectService.Update(id, projectToUpdate);
         if (updatedProject is null)
         {
-            return NotFound();
+            var errorResponse = new ApiResponse<ProjectResponse> {
+                Success = false,
+                Message = "Project not found.",
+                Data = null
+            };
+
+            return NotFound(errorResponse);
         }
 
         var response = new ProjectResponse {
@@ -114,7 +143,13 @@ public class ProjectsController : ControllerBase
             CreatedAtUtc = updatedProject.CreatedAtUtc
         };
 
-        return Ok(response);
+        var apiResponse = new ApiResponse<ProjectResponse> {
+            Success = true,
+            Message = "Project updated successfully.",
+            Data = response
+        };
+
+        return Ok(apiResponse);
     }
 
 
@@ -125,7 +160,13 @@ public class ProjectsController : ControllerBase
         bool isDeleted = _projectService.Delete(id);
         if (!isDeleted)
         {
-            return NotFound();
+            var errorResponse = new ApiResponse<bool> {
+                Success = false,
+                Message = "Project not found.",
+                Data = false
+            };
+
+            return NotFound(errorResponse);
         }
 
         return NoContent();
