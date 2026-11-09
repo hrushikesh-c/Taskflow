@@ -1,3 +1,5 @@
+using Taskflow.Api.DTOs.Common;
+using Taskflow.Api.DTOs.Projects;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -33,6 +35,56 @@ public class ProjectService : IProjectService
         }
     };
 
+    public PagedResponse<Project> GetAll(ProjectQueryParameters query)
+    {
+        var projects = _projects.AsEnumerable();
+
+        // 1. Filtering
+        if (!string.IsNullOrWhiteSpace(query.Status))
+        {
+            projects = projects.Where(project => project.Status.Equals(query.Status, StringComparison.OrdinalIgnoreCase));
+        }
+
+        // 2. Sorting
+        projects = query.SortBy?.ToLowerInvariant() switch {
+            "name" => query.SortOrder.Equals(
+                "desc", StringComparison.OrdinalIgnoreCase)
+                    ? projects.OrderByDescending(p => p.Name)
+                    : projects.OrderBy(p => p.Name),
+            "status" => query.SortOrder.Equals(
+                "desc", StringComparison.OrdinalIgnoreCase)
+                    ? projects.OrderByDescending(p => p.Status)
+                    : projects.OrderBy(p => p.Status),
+            "createdatutc" => query.SortOrder.Equals(
+                "desc", StringComparison.OrdinalIgnoreCase)
+                    ? projects.OrderByDescending(p => p.CreatedAtUtc)
+                    : projects.OrderBy(p => p.CreatedAtUtc),
+
+            _ => projects
+        };
+
+        // 3. Calculating total record count before pagination
+        int totalRecords = projects.Count();
+
+        // 4. Calculate total pages
+        int totalPages = (int)Math.Ceiling(totalRecords / (double)query.PageSize);
+
+        // 5. Apply pagination
+        var pagedProjects = projects
+            .Skip((query.PageNumber - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .ToList();
+
+        // 6. Return the paged response
+        return new PagedResponse<Project> {
+            Items = pagedProjects,
+            PageNumber = query.PageNumber,
+            PageSize = query.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = totalPages
+        };
+    }
+
     public Project Create(Project project)
     {
         int nextId = _projects.Count == 0 ? 1 : _projects.Max(p => p.Id) + 1;
@@ -40,11 +92,6 @@ public class ProjectService : IProjectService
         project.CreatedAtUtc = DateTime.UtcNow;
         _projects.Add(project);
         return project;
-    }
-
-    public List<Project> GetAll()
-    {
-        return _projects.ToList();
     }
 
     public Project? GetById(int id)

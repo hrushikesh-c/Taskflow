@@ -20,27 +20,28 @@ public class ProjectsController : ControllerBase
 
     // GET: api/projects
     [HttpGet]
-    public ActionResult<ApiResponse<List<ProjectResponse>>> GetAll([FromQuery] string? status)
+    public ActionResult<ApiResponse<PagedResponse<ProjectResponse>>> GetAll([FromQuery] ProjectQueryParameters query)
     {
-        var projects = _projectService.GetAll();
+        var pagedProjects = _projectService.GetAll(query);
 
-        if (!string.IsNullOrWhiteSpace(status))
-        {
-            projects = projects.Where(project => project.Status.Equals(status, StringComparison.OrdinalIgnoreCase)).ToList();
-        }
+        var pagedResponse = new PagedResponse<ProjectResponse> {
+            Items = pagedProjects.Items.Select(project => new ProjectResponse {
+                Id = project.Id,
+                Name = project.Name,
+                Description = project.Description,
+                Status = project.Status,
+                CreatedAtUtc = project.CreatedAtUtc
+            }).ToList(),
+            PageNumber = pagedProjects.PageNumber,
+            PageSize = pagedProjects.PageSize,
+            TotalRecords = pagedProjects.TotalRecords,
+            TotalPages = pagedProjects.TotalPages
+        };
 
-        var response = projects.Select(project => new ProjectResponse {
-            Id = project.Id,
-            Name = project.Name,
-            Description = project.Description,
-            Status = project.Status,
-            CreatedAtUtc = project.CreatedAtUtc
-        }).ToList();
-
-        var apiResponse = new ApiResponse<List<ProjectResponse>> {
+        var apiResponse = new ApiResponse<PagedResponse<ProjectResponse>> {
             Success = true,
             Message = "Projects retrieved successfully.",
-            Data = response
+            Data = pagedResponse
         };
 
         return Ok(apiResponse);

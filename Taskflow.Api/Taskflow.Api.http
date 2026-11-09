@@ -300,3 +300,63 @@ DELETE https://localhost:7190/api/projects/999
 ### Get all projects
 GET https://localhost:7190/api/projects
 Accept: application/json
+
+
+
+
+### Filter Active projects
+GET https://localhost:7190/api/projects?status=Active
+
+### Filter Planning projects
+GET https://localhost:7190/api/projects?status=Planning
+
+### Case-insensitive filter
+GET https://localhost:7190/api/projects?status=active
+
+
+
+
+### Sorting by name ascending
+GET https://localhost:7190/api/projects?sortBy=name&sortOrder=asc
+
+### Sorting by name descending
+GET https://localhost:7190/api/projects?sortBy=name&sortOrder=desc
+
+### Sorting by status ascending
+GET https://localhost:7190/api/projects?sortBy=status&sortOrder=asc
+
+### Combined Filtering and Sorting
+GET https://localhost:7190/api/projects?sortBy=createdAtUtc&sortOrder=desc
+
+### Combined Filtering and Sorting with Status
+GET https://localhost:7190/api/projects?status=Active&sortBy=name&sortOrder=asc
+
+
+
+
+### Get first page
+GET https://localhost:7190/api/projects?pageNumber=1&pageSize=2
+
+### Get second page
+GET https://localhost:7190/api/projects?pageNumber=2&pageSize=2
+
+### Filter, sort and paginate
+GET https://localhost:7190/api/projects?status=Active&sortBy=name&sortOrder=asc&pageNumber=1&pageSize=5
+
+### Default pagination
+GET https://localhost:7190/api/projects
+
+
+
+
+### Filter with no matching projects
+GET https://localhost:7190/api/projects?status=Archived
+
+### Request a page beyond available records
+GET https://localhost:7190/api/projects?pageNumber=100&pageSize=10
+
+### Test invalid page number
+GET https://localhost:7190/api/projects?pageNumber=0&pageSize=10
+
+### Test invalid page size
+GET https://localhost:7190/api/projects?pageNumber=1&pageSize=200
