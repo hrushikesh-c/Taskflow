@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using Taskflow.Api.Data;
 using Taskflow.Api.Middleware;
 using Taskflow.Api.Services;
 using Taskflow.Api.Services.Interfaces;
@@ -10,6 +12,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IProjectService, ProjectService>();
+
+builder.Services.AddDbContext<TaskFlowDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
