@@ -6,13 +6,13 @@ namespace Taskflow.Api.Services.Interfaces;
 
 public interface IProjectService
 {
-    public PagedResponse<Project> GetAll(ProjectQueryParameters query);
+    public Task<PagedResponse<Project>> GetAllFromDatabaseAsync(ProjectQueryParameters query);
 
-    public Project? GetById(int id);
+    public Task<Project> CreateAsync(Project project);
 
-    public Project Create(Project project);
+    public Task<Project?> GetByIdAsync(int id);
 
-    public Project? Update(int id, Project updatedProject);
+    public Task<Project?> UpdateAsync(int id, Project updatedProject);
 
-    public bool Delete(int id);
+    public Task<bool> DeleteAsync(int id);
 }

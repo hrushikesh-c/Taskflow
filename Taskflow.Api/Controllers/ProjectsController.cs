@@ -20,9 +20,9 @@ public class ProjectsController : ControllerBase
 
     // GET: api/projects
     [HttpGet]
-    public ActionResult<ApiResponse<PagedResponse<ProjectResponse>>> GetAll([FromQuery] ProjectQueryParameters query)
+    public async Task<ActionResult<ApiResponse<PagedResponse<ProjectResponse>>>> GetAll([FromQuery] ProjectQueryParameters query)
     {
-        var pagedProjects = _projectService.GetAll(query);
+        var pagedProjects = await _projectService.GetAllFromDatabaseAsync(query);
 
         var pagedResponse = new PagedResponse<ProjectResponse> {
             Items = pagedProjects.Items.Select(project => new ProjectResponse {
@@ -32,6 +32,7 @@ public class ProjectsController : ControllerBase
                 Status = project.Status,
                 CreatedAtUtc = project.CreatedAtUtc
             }).ToList(),
+
             PageNumber = pagedProjects.PageNumber,
             PageSize = pagedProjects.PageSize,
             TotalRecords = pagedProjects.TotalRecords,
@@ -50,9 +51,9 @@ public class ProjectsController : ControllerBase
 
     // GET: api/projects/{id}
     [HttpGet("{id:int:min(1)}")]
-    public ActionResult<ApiResponse<ProjectResponse>> GetById([FromRoute] int id)
+    public async Task<ActionResult<ApiResponse<ProjectResponse>>> GetById([FromRoute] int id)
     {
-        var project = _projectService.GetById(id);
+        var project = await _projectService.GetByIdAsync(id);
         if (project is null)
         {
             var errorResponse = new ApiResponse<ProjectResponse> {
@@ -83,7 +84,7 @@ public class ProjectsController : ControllerBase
 
     // POST: api/projects
     [HttpPost]
-    public ActionResult<ApiResponse<ProjectResponse>> Create([FromBody] CreateProjectRequest request)
+    public async Task<ActionResult<ApiResponse<ProjectResponse>>> Create([FromBody] CreateProjectRequest request)
     {
         var project = new Project {
             Name = request.Name,
@@ -91,7 +92,7 @@ public class ProjectsController : ControllerBase
             Status = request.Status
         };
 
-        var createdProject = _projectService.Create(project);
+        var createdProject = await _projectService.CreateAsync(project);
 
         var response = new ProjectResponse {
             Id = createdProject.Id,
@@ -116,7 +117,7 @@ public class ProjectsController : ControllerBase
 
     // PUT: api/projects/{id}
     [HttpPut("{id:int}")]
-    public ActionResult<ApiResponse<ProjectResponse>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
+    public async Task<ActionResult<ApiResponse<ProjectResponse>>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
     {
         var projectToUpdate = new Project {
             Name = request.Name,
@@ -124,7 +125,7 @@ public class ProjectsController : ControllerBase
             Status = request.Status
         };
 
-        var updatedProject = _projectService.Update(id, projectToUpdate);
+        var updatedProject = await _projectService.UpdateAsync(id, projectToUpdate);
         if (updatedProject is null)
         {
             var errorResponse = new ApiResponse<ProjectResponse> {
@@ -156,9 +157,9 @@ public class ProjectsController : ControllerBase
 
     // DELETE: api/projects/{id}
     [HttpDelete("{id:int}")]
-    public ActionResult<bool> Delete([FromRoute] int id)
+    public async Task<ActionResult<ApiResponse<bool>>> Delete([FromRoute] int id)
     {
-        bool isDeleted = _projectService.Delete(id);
+        bool isDeleted = await _projectService.DeleteAsync(id);
         if (!isDeleted)
         {
             var errorResponse = new ApiResponse<bool> {

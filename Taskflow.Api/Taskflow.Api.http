@@ -101,7 +101,7 @@ Content-Type: application/json
 
 
 ### Get All Projects
-GET https://localhost:7190/api/projects
+GET https://localhost:7190/api/projects/4
 Accept: application/json
 
 ### Filter Projects - Planning
@@ -360,3 +360,21 @@ GET https://localhost:7190/api/projects?pageNumber=0&pageSize=10
 
 ### Test invalid page size
 GET https://localhost:7190/api/projects?pageNumber=1&pageSize=200
+
+
+
+
+###
+PUT https://localhost:7190/api/projects/999
+Content-Type: application/json
+
+{
+    "name": "TaskFlow API Updated",
+    "description": "Updated backend API development",
+    "status": "Active"
+}
+
+
+###
+DELETE https://localhost:7190/api/projects/6
+
