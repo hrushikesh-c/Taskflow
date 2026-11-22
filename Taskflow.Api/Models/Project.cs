@@ -11,4 +11,6 @@ public class Project
     public string Status { get; set; } = "Planning";
 
     public DateTime CreatedAtUtc { get; set; }
+
+    public ICollection<TaskItem> TaskItems {get; set;} = new List<TaskItem>();
 }
