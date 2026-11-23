@@ -378,3 +378,9 @@ Content-Type: application/json
 ###
 DELETE https://localhost:7190/api/projects/6
 
+
+
+### Get Project with TaskItems
+GET https://localhost:7190/api/projects/-1/taskItems
+Accept: application/json
+

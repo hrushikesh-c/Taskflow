@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
+using Taskflow.Api.DTOs.Tasks;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -75,6 +76,48 @@ public class ProjectsController : ControllerBase
         var apiResponse = new ApiResponse<ProjectResponse> {
             Success = true,
             Message = "Project retrieved successfully.",
+            Data = response
+        };
+
+        return Ok(apiResponse);
+    }
+
+
+    // GET: api/projects/{id}/taskItems
+    [HttpGet("{id:int:min(1)}/taskItems")]
+    public async Task<ActionResult<ApiResponse<ProjectWithTasksResponse>>> GetProjectWithTaskItems([FromRoute] int id)
+    {
+        var project = await _projectService.GetProjectWithTaskItemsAsync(id);
+
+        if(project == null)
+        {
+            var errorResponse = new ApiResponse<ProjectWithTasksResponse> {
+                Success = false,
+                Message = "Project not found",
+                Data = null
+            };
+
+            return NotFound(errorResponse);
+        }
+
+        var response = new ProjectWithTasksResponse {
+            Id = project.Id,
+            Name = project.Name,
+            Description = project.Description,
+            Status = project.Status,
+            CreatedAtUtc = project.CreatedAtUtc,
+            TaskItems = project.TaskItems.Select(task => new TaskItemResponse {
+                Id = task.Id,
+                Title = task.Title,
+                Description = task.Description,
+                Status = task.Status,
+                DueDate = task.DueDate
+            }).ToList()
+        };
+
+        var apiResponse = new ApiResponse<ProjectWithTasksResponse> {
+            Success = true,
+            Message = "Project and TaskItems retrieved successfully.",
             Data = response
         };
 
