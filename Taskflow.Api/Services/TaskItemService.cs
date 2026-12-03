@@ -67,7 +67,6 @@ public class TaskItemService : ITaskItemService
 
         if(existingTaskItem is null) return null;
 
-        existingTaskItem.Id = updatedTaskItem.Id;
         existingTaskItem.Title = updatedTaskItem.Title;
         existingTaskItem.Description = updatedTaskItem.Description;
         existingTaskItem.DueDate = updatedTaskItem.DueDate;

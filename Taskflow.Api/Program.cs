@@ -13,6 +13,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IProjectService, ProjectService>();
 
+builder.Services.AddScoped<ITaskItemService, TaskItemService>();
+
 builder.Services.AddDbContext<TaskFlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 

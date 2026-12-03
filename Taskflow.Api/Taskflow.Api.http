@@ -381,6 +381,111 @@ DELETE https://localhost:7190/api/projects/6
 
 
 ### Get Project with TaskItems
-GET https://localhost:7190/api/projects/-1/taskItems
+GET https://localhost:7190/api/projects/1/with-taskItems
 Accept: application/json
 
+### Get only TaskItems for a Project
+GET https://localhost:7190/api/projects/1/taskItems
+Accept: application/json
+
+### Create TaskItem - Valid Request
+POST https://localhost:7190/api/projects/1/taskItems
+Content-Type: application/json
+
+{
+    "title": "Implement TaskItem CRUD",
+    "description": "Implement all TaskItem CRUD operations",
+    "status": "Pending",
+    "dueDate": null
+}
+
+
+### Create TaskItem - Invalid Status
+POST https://localhost:7190/api/projects/1/taskItems
+Content-Type: application/json
+
+{
+    "title": "Test invalid status",
+    "description": "Testing status validation",
+    "status": "Started",
+    "dueDate": null
+}
+
+
+### Create TaskItem - Missing Required Fields
+POST https://localhost:7190/api/projects/1/taskItems
+Content-Type: application/json
+
+{
+    "title": "",
+    "description": "",
+    "status": "Pending",
+    "dueDate": null
+}
+
+### Update TaskItem - Valid Request
+PUT https://localhost:7190/api/projects/1/taskItems/1
+Content-Type: application/json
+
+{
+    "title": "Implement TaskItem CRUD APIs",
+    "description": "Complete all CRUD operations for TaskItems",
+    "status": "InProgress",
+    "dueDate": "2026-12-15T00:00:00Z"
+}
+
+###
+PUT https://localhost:7190/api/projects/1/taskItems/1
+Content-Type: application/json
+
+{
+    "title": "Test Task",
+    "description": "Testing nonexistent TaskItem update",
+    "status": "Started",
+    "dueDate": null
+}
+
+###
+DELETE https://localhost:7190/api/projects/1/taskItems/1
+
+###
+GET https://localhost:7190/api/projects/1/taskItems/1
+
+###
+GET https://localhost:7190/api/projects
+
+
+###
+POST https://localhost:7190/api/projects
+Content-Type: application/json
+
+{
+    "name": "Cascade Delete Test",
+    "description": "Temporary project for cascade delete testing",
+    "status": "Planning"
+}
+
+###
+POST https://localhost:7190/api/projects/5/taskItems
+Content-Type: application/json
+
+{
+    "title": "Cascade Test Task 1",
+    "description": "First task for cascade delete testing",
+    "status": "Pending",
+    "dueDate": null
+}
+
+###
+POST https://localhost:7190/api/projects/5/taskItems
+Content-Type: application/json
+
+{
+    "title": "Cascade Test Task 2",
+    "description": "First task for cascade delete testing",
+    "status": "Pending",
+    "dueDate": null
+}
+
+###
+DELETE https://localhost:7190/api/projects/5

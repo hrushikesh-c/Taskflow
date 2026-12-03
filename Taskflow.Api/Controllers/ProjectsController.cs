@@ -19,6 +19,39 @@ public class ProjectsController : ControllerBase
     }
 
 
+    // POST: api/projects
+    [HttpPost]
+    public async Task<ActionResult<ApiResponse<ProjectResponse>>> Create([FromBody] CreateProjectRequest request)
+    {
+        var project = new Project {
+            Name = request.Name,
+            Description = request.Description,
+            Status = request.Status
+        };
+
+        var createdProject = await _projectService.CreateAsync(project);
+
+        var response = new ProjectResponse {
+            Id = createdProject.Id,
+            Name = createdProject.Name,
+            Description = createdProject.Description,
+            Status = createdProject.Status,
+            CreatedAtUtc = createdProject.CreatedAtUtc
+        };
+
+        var apiResponse = new ApiResponse<ProjectResponse> {
+            Success = true,
+            Message = "Project created successfully.",
+            Data = response
+        };
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = response.Id },
+            apiResponse);
+    }
+
+
     // GET: api/projects
     [HttpGet]
     public async Task<ActionResult<ApiResponse<PagedResponse<ProjectResponse>>>> GetAll([FromQuery] ProjectQueryParameters query)
@@ -83,8 +116,8 @@ public class ProjectsController : ControllerBase
     }
 
 
-    // GET: api/projects/{id}/taskItems
-    [HttpGet("{id:int:min(1)}/taskItems")]
+    // GET: api/projects/{id}/with-taskItems
+    [HttpGet("{id:int:min(1)}/with-taskItems")]
     public async Task<ActionResult<ApiResponse<ProjectWithTasksResponse>>> GetProjectWithTaskItems([FromRoute] int id)
     {
         var project = await _projectService.GetProjectWithTaskItemsAsync(id);
@@ -122,39 +155,6 @@ public class ProjectsController : ControllerBase
         };
 
         return Ok(apiResponse);
-    }
-
-
-    // POST: api/projects
-    [HttpPost]
-    public async Task<ActionResult<ApiResponse<ProjectResponse>>> Create([FromBody] CreateProjectRequest request)
-    {
-        var project = new Project {
-            Name = request.Name,
-            Description = request.Description,
-            Status = request.Status
-        };
-
-        var createdProject = await _projectService.CreateAsync(project);
-
-        var response = new ProjectResponse {
-            Id = createdProject.Id,
-            Name = createdProject.Name,
-            Description = createdProject.Description,
-            Status = createdProject.Status,
-            CreatedAtUtc = createdProject.CreatedAtUtc
-        };
-
-        var apiResponse = new ApiResponse<ProjectResponse> {
-            Success = true,
-            Message = "Project created successfully.",
-            Data = response
-        };
-
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = response.Id },
-            apiResponse);
     }
 
 

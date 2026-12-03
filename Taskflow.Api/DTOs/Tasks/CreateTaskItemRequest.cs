@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Taskflow.Api.DTOs.Tasks;
 
-public class CreateTaskItemResponse
+public class CreateTaskItemRequest
 {
     [Required]
     [StringLength(150, MinimumLength = 3)]
