@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Tasks;
+using Taskflow.Api.Helpers;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -15,6 +16,18 @@ public class TaskItemsController : ControllerBase
     public TaskItemsController(ITaskItemService taskItemService)
     {
         _taskItemService = taskItemService;
+    }
+
+    private static TaskItemResponse MapToResponse(TaskItem taskItem)
+    {
+        return new TaskItemResponse
+        {
+            Id = taskItem.Id,
+            Title = taskItem.Title,
+            Description = taskItem.Description,
+            Status = taskItem.Status,
+            DueDate = taskItem.DueDate
+        };
     }
 
 
@@ -33,30 +46,19 @@ public class TaskItemsController : ControllerBase
 
         if(createdTaskItem is null)
         {
-            var errorResponse = new ApiResponse<TaskItemResponse> {
-                Success = false,
-                Message = "Project not found.",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("Project not found.");
 
             return NotFound(errorResponse);
         }
 
-        var response = new TaskItemResponse {
-            Id = createdTaskItem.Id,
-            Title = createdTaskItem.Title,
-            Description = createdTaskItem.Description,
-            Status = createdTaskItem.Status,
-            DueDate = createdTaskItem.DueDate
-        };
+        var response = MapToResponse(createdTaskItem);
 
-        var apiResponse = new ApiResponse<TaskItemResponse> {
-            Success = true,
-            Message = "TaskItem created successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "TaskItem created successfully.");
 
-        return Created($"/api/projects/{projectId}/taskItems/{createdTaskItem.Id}", apiResponse);
+        return CreatedAtAction(
+            nameof(GetById),
+            new { projectId, taskItemId = response.Id },
+            apiResponse);
     }
 
 
@@ -68,28 +70,14 @@ public class TaskItemsController : ControllerBase
 
         if(taskItems is null)
         {
-            var errorResponse = new ApiResponse<List<TaskItemResponse>> {
-                Success = false,
-                Message = "Project not found.",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<List<TaskItemResponse>>("Project not found.");
 
             return NotFound(errorResponse);
         }
 
-        var response = taskItems.Select(taskItem => new TaskItemResponse {
-            Id = taskItem.Id,
-            Title = taskItem.Title,
-            Description = taskItem.Description,
-            Status = taskItem.Status,
-            DueDate = taskItem.DueDate
-        }).ToList();
+        var response = taskItems.Select(MapToResponse).ToList();
         
-        var apiResponse = new ApiResponse<List<TaskItemResponse>> {
-            Success = true,
-            Message = "TaskItems retrieved successfully",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "TaskItems retrieved successfully.");
 
         return Ok(apiResponse);
     }
@@ -103,28 +91,14 @@ public class TaskItemsController : ControllerBase
 
         if (taskItem is null)
         {
-            var errorResponse = new ApiResponse<TaskItemResponse> {
-                Success = false,
-                Message = "TaskItem not found.",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("TaskItem not found.");
 
             return NotFound(errorResponse);
         }
 
-        var response = new TaskItemResponse {
-            Id = taskItem.Id,
-            Title = taskItem.Title,
-            Description = taskItem.Description,
-            Status = taskItem.Status,
-            DueDate = taskItem.DueDate
-        };
+        var response = MapToResponse(taskItem);
 
-        var apiResponse = new ApiResponse<TaskItemResponse> {
-            Success = true,
-            Message = "TaskItem retrieved successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "TaskItem retrieved successfully.");
 
         return Ok(apiResponse);
     }
@@ -144,28 +118,14 @@ public class TaskItemsController : ControllerBase
 
         if(taskItem is null)
         {
-            var errorResponse = new ApiResponse<TaskItemResponse> {
-                Success = false,
-                Message = "TaskItem not found.",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("TaskItem not found.");
 
             return NotFound(errorResponse);
         }
 
-        var response = new TaskItemResponse {
-            Id = taskItem.Id,
-            Title = taskItem.Title,
-            Description = taskItem.Description,
-            Status = taskItem.Status,
-            DueDate = taskItem.DueDate
-        };
+        var response = MapToResponse(taskItem);
 
-        var apiResponse = new ApiResponse<TaskItemResponse> {
-            Success = true,
-            Message = "TaskItem updated successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "TaskItem updated successfully.");
 
         return Ok(apiResponse);
     }
@@ -178,20 +138,12 @@ public class TaskItemsController : ControllerBase
 
         if(!isDeleted)
         {
-            var errorResponse = new ApiResponse<bool> {
-                Success = false,
-                Message = "TaskItem not found.",
-                Data = false
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<bool>("TaskItem not found.");
 
             return NotFound(errorResponse);
         }
 
-        var apiResponse = new ApiResponse<bool> {
-            Success = true,
-            Message = "TaskItem deleted successfully.",
-            Data = true
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "TaskItem deleted successfully.");
 
         return Ok(apiResponse);
     }

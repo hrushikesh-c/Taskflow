@@ -14,23 +14,6 @@ public class TaskItemService : ITaskItemService
         _context = context;
     }
 
-
-    // Retrieve all TaskItems belonging to a project
-    public async Task<List<TaskItem>?> GetAllByProjectIdAsync(int projectId)
-    {
-        bool projectExist = await _context.Projects.AnyAsync(p => p.Id == projectId);
-
-        if(!projectExist) return null;
-
-        return await _context.TaskItems
-            .AsNoTracking()
-            .Where(p => p.ProjectId == projectId)
-            .OrderBy(i => i.Id)
-            .ToListAsync();
-    }
-
-
-    // Create a TaskItem under an existing project
     public async Task<TaskItem?> CreateAsync(int projectId, TaskItem taskItem)
     {
         bool projectExist = await _context.Projects.AnyAsync(p => p.Id == projectId);
@@ -39,14 +22,27 @@ public class TaskItemService : ITaskItemService
 
         taskItem.ProjectId = projectId;
 
-        await _context.TaskItems.AddAsync(taskItem);
+        _context.TaskItems.Add(taskItem);
+        
         await _context.SaveChangesAsync();
 
         return taskItem;
     }
 
+    public async Task<List<TaskItem>?> GetAllByProjectIdAsync(int projectId)
+    {
+        var project = await _context.Projects
+            .AsNoTracking()
+            .Include(p => p.TaskItems)
+            .FirstOrDefaultAsync(p => p.Id == projectId);
 
-    // Retrieve a TaskItem belonging to a specific project
+        if(project is null) return null;
+
+        return project.TaskItems
+            .OrderBy(i => i.Id)
+            .ToList();
+    }
+
     public async Task<TaskItem?> GetByIdAsync(int projectId, int taskItemId)
     {
         return await _context.TaskItems
@@ -56,8 +52,6 @@ public class TaskItemService : ITaskItemService
                 i.ProjectId == projectId);
     }
     
-    
-    // Update an existing TaskItem
     public async Task<TaskItem?> UpdateAsync(int projectId, int taskItemId, TaskItem updatedTaskItem)
     {
         var existingTaskItem = await _context.TaskItems
@@ -69,6 +63,7 @@ public class TaskItemService : ITaskItemService
 
         existingTaskItem.Title = updatedTaskItem.Title;
         existingTaskItem.Description = updatedTaskItem.Description;
+        existingTaskItem.Status = updatedTaskItem.Status;
         existingTaskItem.DueDate = updatedTaskItem.DueDate;
 
         await _context.SaveChangesAsync();
@@ -76,8 +71,6 @@ public class TaskItemService : ITaskItemService
         return existingTaskItem;
     }
 
-
-    // Delete a TaskItem belonging to a specific project
     public async Task<bool> DeleteAsync(int projectId, int taskItemId)
     {
         var taskItem = await _context.TaskItems
@@ -88,6 +81,7 @@ public class TaskItemService : ITaskItemService
         if(taskItem is null) return false;
 
         _context.TaskItems.Remove(taskItem);
+
         await _context.SaveChangesAsync();
 
         return true;

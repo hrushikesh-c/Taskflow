@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
 using Taskflow.Api.DTOs.Tasks;
+using Taskflow.Api.Helpers;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -18,6 +19,18 @@ public class ProjectsController : ControllerBase
         _projectService = projectService;
     }
 
+    private static ProjectResponse MapToResponse(Project project)
+    {
+        return new ProjectResponse
+        {
+            Id = project.Id,
+            Name = project.Name,
+            Description = project.Description,
+            Status = project.Status,
+            CreatedAtUtc = project.CreatedAtUtc
+        };
+    }
+
 
     // POST: api/projects
     [HttpPost]
@@ -31,19 +44,9 @@ public class ProjectsController : ControllerBase
 
         var createdProject = await _projectService.CreateAsync(project);
 
-        var response = new ProjectResponse {
-            Id = createdProject.Id,
-            Name = createdProject.Name,
-            Description = createdProject.Description,
-            Status = createdProject.Status,
-            CreatedAtUtc = createdProject.CreatedAtUtc
-        };
+        var response = MapToResponse(createdProject);
 
-        var apiResponse = new ApiResponse<ProjectResponse> {
-            Success = true,
-            Message = "Project created successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project created successfully.");
 
         return CreatedAtAction(
             nameof(GetById),
@@ -59,25 +62,14 @@ public class ProjectsController : ControllerBase
         var pagedProjects = await _projectService.GetAllFromDatabaseAsync(query);
 
         var pagedResponse = new PagedResponse<ProjectResponse> {
-            Items = pagedProjects.Items.Select(project => new ProjectResponse {
-                Id = project.Id,
-                Name = project.Name,
-                Description = project.Description,
-                Status = project.Status,
-                CreatedAtUtc = project.CreatedAtUtc
-            }).ToList(),
-
+            Items = pagedProjects.Items.Select(MapToResponse).ToList(),
             PageNumber = pagedProjects.PageNumber,
             PageSize = pagedProjects.PageSize,
             TotalRecords = pagedProjects.TotalRecords,
             TotalPages = pagedProjects.TotalPages
         };
 
-        var apiResponse = new ApiResponse<PagedResponse<ProjectResponse>> {
-            Success = true,
-            Message = "Projects retrieved successfully.",
-            Data = pagedResponse
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(pagedResponse, "Projects retrieved successfully.");
 
         return Ok(apiResponse);
     }
@@ -88,29 +80,17 @@ public class ProjectsController : ControllerBase
     public async Task<ActionResult<ApiResponse<ProjectResponse>>> GetById([FromRoute] int id)
     {
         var project = await _projectService.GetByIdAsync(id);
+
         if (project is null)
         {
-            var errorResponse = new ApiResponse<ProjectResponse> {
-                Success = false,
-                Message = "Project not found.",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectResponse>("Project not found.");
+
             return NotFound(errorResponse);
         }
 
-        var response = new ProjectResponse {
-            Id = project.Id,
-            Name = project.Name,
-            Description = project.Description,
-            Status = project.Status,
-            CreatedAtUtc = project.CreatedAtUtc
-        };
+        var response = MapToResponse(project);
 
-        var apiResponse = new ApiResponse<ProjectResponse> {
-            Success = true,
-            Message = "Project retrieved successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project retrieved successfully.");
 
         return Ok(apiResponse);
     }
@@ -124,11 +104,7 @@ public class ProjectsController : ControllerBase
 
         if(project == null)
         {
-            var errorResponse = new ApiResponse<ProjectWithTasksResponse> {
-                Success = false,
-                Message = "Project not found",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectWithTasksResponse>("Project not found.");
 
             return NotFound(errorResponse);
         }
@@ -148,11 +124,7 @@ public class ProjectsController : ControllerBase
             }).ToList()
         };
 
-        var apiResponse = new ApiResponse<ProjectWithTasksResponse> {
-            Success = true,
-            Message = "Project and TaskItems retrieved successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project with task items retrieved successfully.");
 
         return Ok(apiResponse);
     }
@@ -169,30 +141,17 @@ public class ProjectsController : ControllerBase
         };
 
         var updatedProject = await _projectService.UpdateAsync(id, projectToUpdate);
+
         if (updatedProject is null)
         {
-            var errorResponse = new ApiResponse<ProjectResponse> {
-                Success = false,
-                Message = "Project not found.",
-                Data = null
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectResponse>("Project not found.");
 
             return NotFound(errorResponse);
         }
 
-        var response = new ProjectResponse {
-            Id = updatedProject.Id,
-            Name = updatedProject.Name,
-            Description = updatedProject.Description,
-            Status = updatedProject.Status,
-            CreatedAtUtc = updatedProject.CreatedAtUtc
-        };
+        var response = MapToResponse(updatedProject);
 
-        var apiResponse = new ApiResponse<ProjectResponse> {
-            Success = true,
-            Message = "Project updated successfully.",
-            Data = response
-        };
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project updated successfully.");
 
         return Ok(apiResponse);
     }
@@ -203,17 +162,16 @@ public class ProjectsController : ControllerBase
     public async Task<ActionResult<ApiResponse<bool>>> Delete([FromRoute] int id)
     {
         bool isDeleted = await _projectService.DeleteAsync(id);
+
         if (!isDeleted)
         {
-            var errorResponse = new ApiResponse<bool> {
-                Success = false,
-                Message = "Project not found.",
-                Data = false
-            };
+            var errorResponse = ApiResponseHelper.CreateErrorResponse<bool>("Project not found.");
 
             return NotFound(errorResponse);
         }
 
-        return NoContent();
+        var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "Project deleted successfully.");
+
+        return Ok(apiResponse);
     }
 }
