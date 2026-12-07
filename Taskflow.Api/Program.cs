@@ -15,8 +15,15 @@ builder.Services.AddScoped<IProjectService, ProjectService>();
 
 builder.Services.AddScoped<ITaskItemService, TaskItemService>();
 
-builder.Services.AddDbContext<TaskFlowDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' is missing. " +
+        "Configure it using .Net user-secrets or environment variables.");
+}
+builder.Services.AddDbContext<TaskFlowDbContext>(options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 
