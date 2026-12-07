@@ -23,6 +23,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "Connection string 'DefaultConnection' is missing. " +
         "Configure it using .Net user-secrets or environment variables.");
 }
+
 builder.Services.AddDbContext<TaskFlowDbContext>(options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
