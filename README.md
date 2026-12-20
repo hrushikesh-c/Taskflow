@@ -17,11 +17,11 @@ Users can create projects, break them into tasks, and track the status of each.
 
 ## Tech stack
 
-| Layer     | Technology                                   |
-|-----------|----------------------------------------------|
-| Framework | ASP.NET Core Web API (.NET 10)               |
-| ORM       | Entity Framework Core 10 (code-first migrations) |
-| Database  | PostgreSQL (Npgsql provider)                 |
+| Layer     | Technology                                        |
+| --------- | ------------------------------------------------- |
+| Framework | ASP.NET Core Web API (.NET 10)                    |
+| ORM       | Entity Framework Core 10 (code-first migrations)  |
+| Database  | PostgreSQL (Npgsql provider)                      |
 | API docs  | OpenAPI (built-in `Microsoft.AspNetCore.OpenApi`) |
 
 ## Architecture
@@ -47,52 +47,58 @@ Taskflow.Api/
 
 ### Projects
 
-| Method | Endpoint                               | Description                          |
-|--------|----------------------------------------|--------------------------------------|
-| GET    | `/api/projects`                        | List projects (filter, sort, page)   |
-| GET    | `/api/projects/{id}`                   | Get a project                        |
-| GET    | `/api/projects/{id}/with-taskItems`    | Get a project with its tasks         |
-| POST   | `/api/projects`                        | Create a project                     |
-| PUT    | `/api/projects/{id}`                   | Update a project                     |
-| DELETE | `/api/projects/{id}`                   | Delete a project and its tasks       |
+| Method | Endpoint                            | Description                        |
+| ------ | ----------------------------------- | ---------------------------------- |
+| GET    | `/api/projects`                     | List projects (filter, sort, page) |
+| GET    | `/api/projects/{id}`                | Get a project                      |
+| GET    | `/api/projects/{id}/with-taskItems` | Get a project with its tasks       |
+| POST   | `/api/projects`                     | Create a project                   |
+| PUT    | `/api/projects/{id}`                | Update a project                   |
+| DELETE | `/api/projects/{id}`                | Delete a project and its tasks     |
 
 **Query parameters for `GET /api/projects`:**
 
-| Parameter    | Example        | Notes                                   |
-|--------------|----------------|-----------------------------------------|
-| `status`     | `Active`       | Case-insensitive filter                 |
-| `sortBy`     | `name`, `status`, `createdAtUtc` | Defaults to ID order  |
-| `sortOrder`  | `asc` / `desc` | Default `asc`                           |
-| `pageNumber` | `1`            | Minimum 1                               |
-| `pageSize`   | `10`           | 1–100, default 10                       |
+| Parameter    | Example                          | Notes                   |
+| ------------ | -------------------------------- | ----------------------- |
+| `status`     | `Active`                         | Case-insensitive filter |
+| `sortBy`     | `name`, `status`, `createdAtUtc` | Defaults to ID order    |
+| `sortOrder`  | `asc` / `desc`                   | Default `asc`           |
+| `pageNumber` | `1`                              | Minimum 1               |
+| `pageSize`   | `10`                             | 1–100, default 10       |
 
 ### Tasks
 
-| Method | Endpoint                                          | Description          |
-|--------|---------------------------------------------------|----------------------|
-| GET    | `/api/projects/{projectId}/taskitems`             | List a project's tasks |
-| GET    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Get a task          |
-| POST   | `/api/projects/{projectId}/taskitems`             | Create a task        |
-| PUT    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Update a task       |
-| DELETE | `/api/projects/{projectId}/taskitems/{taskItemId}` | Delete a task       |
+| Method | Endpoint                                           | Description            |
+| ------ | -------------------------------------------------- | ---------------------- |
+| GET    | `/api/projects/{projectId}/taskitems`              | List a project's tasks |
+| GET    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Get a task             |
+| POST   | `/api/projects/{projectId}/taskitems`              | Create a task          |
+| PUT    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Update a task          |
+| DELETE | `/api/projects/{projectId}/taskitems/{taskItemId}` | Delete a task          |
 
 ### Example response
 
 ```json
 {
-  "success": true,
-  "message": "Projects retrieved successfully.",
-  "data": {
-    "items": [
-      { "id": 1, "name": "Website redesign", "description": "Q1 refresh", "status": "Active", "createdAtUtc": "2026-11-10T10:28:29Z" }
-    ],
-    "pageNumber": 1,
-    "pageSize": 10,
-    "totalRecords": 1,
-    "totalPages": 1,
-    "hasPreviousPage": false,
-    "hasNextPage": false
-  }
+    "success": true,
+    "message": "Projects retrieved successfully.",
+    "data": {
+        "items": [
+            {
+                "id": 1,
+                "name": "Website redesign",
+                "description": "Q1 refresh",
+                "status": "Active",
+                "createdAtUtc": "2026-11-10T10:28:29Z"
+            }
+        ],
+        "pageNumber": 1,
+        "pageSize": 10,
+        "totalRecords": 1,
+        "totalPages": 1,
+        "hasPreviousPage": false,
+        "hasNextPage": false
+    }
 }
 ```
 
@@ -127,9 +133,9 @@ You can try the endpoints with `Taskflow.Api.http` in Visual Studio, Rider or VS
 
 ## Roadmap
 
+- [ ] Unit and integration tests
 - [ ] Authentication and authorization (JWT)
 - [ ] Angular frontend (standalone components, signals)
 - [ ] Organisation-scoped project chat
 - [ ] Pinned project notes
 - [ ] Document upload with RAG-based Q&A over project documents
-- [ ] Unit and integration tests
