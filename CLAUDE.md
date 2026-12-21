@@ -112,9 +112,10 @@ Errors do not all use `ApiResponse<T>`. The frontend must handle:
 Git setup, then tests, come first. This order replaces the one in the README roadmap.
 
 0. **Git setup** (see below), before any new feature code
-1. **Tests:** project setup, then cover the existing services and endpoints
-2. **JWT authentication**, with tests
-3. **Angular frontend:** login, then projects, then tasks
+1. **Tests:** project setup (done), then endpoint tests written with each contract change below
+2. **API contract redesign**, one PR at a time, each with tests: response contract (PR 3), routes and queries (PR 4), UUIDv7 IDs and schema (PR 5). Then platform hygiene (PR 6) and one PR per known issue
+3. **JWT authentication**, with tests
+4. **Angular frontend:** login, then projects, then tasks
 
 Later, do not build or scaffold yet: organisation chat, pinned project notes, document upload with RAG Q&A, deployment (must be free to host).
 
@@ -138,6 +139,11 @@ Later, each as its own PR: CodeQL code scanning after JWT auth, then a coverage 
 
 - **Tests:** NUnit, in one project, `Taskflow.Api.Tests`. Mostly integration tests that call the API over HTTP, because the services are thin EF Core code.
 - **Test database:** PostgreSQL 19 through Testcontainers, matching local development. Never the EF in-memory provider, which hides database-specific behaviour. Needs Docker running locally.
+- **Response contract:** no `ApiResponse<T>` wrapper. Success returns the resource (or `PagedResponse<T>` for lists); every error, 404 included, is `ProblemDetails` with the correlation ID. Delete returns 204.
+- **IDs:** UUIDv7 (`Guid.CreateVersion7()`) for projects and tasks, so IDs are not guessable and stay index-friendly.
+- **Statuses:** C# enums, serialized and stored as strings.
+- **Routes:** `/api/v1/...`, lowercase; tasks live at `/api/v1/projects/{projectId}/tasks`.
+- **Not used, on purpose:** repository layer, MediatR/CQRS, AutoMapper. They add indirection this size doesn't need.
 
 ### Decisions to make with me
 
@@ -150,13 +156,18 @@ Give a recommendation when we reach each one. Don't decide silently.
 
 ## Known issues
 
-Found by reading the code, not by running it. Reproduce each with a failing test before fixing it. Remove it from this list once fixed.
+Mostly found by reading the code. Reproduce each with a failing test before fixing it. Remove it from this list once fixed.
 
 - **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset probably returns 500, because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
 - **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500).
 - **Exception middleware:** when the response has already started, it uses `throw exception;`, which loses the original stack trace, and it skips logging.
 - **Project status:** only `Planning` and `Active` are allowed, so a project can never be completed.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
+- **Task order:** `GET /api/projects/{id}/with-taskItems` returns tasks in no fixed order (no `OrderBy` on the `Include`).
+- **Route constraints:** `PUT` and `DELETE /api/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so `id = 0` gives different 404 bodies.
+- **Trace IDs:** 400 validation responses carry the W3C trace ID (`00-…`), not the `X-Correlation-ID`. 500 responses use the correlation ID, so the frontend can't match a validation error to logs.
+- **Lost updates:** no concurrency token, so concurrent `PUT`s silently overwrite each other.
+- **Cancellation:** no `CancellationToken` is passed to EF, and a client disconnect is logged as a 500.
 
 ## Keeping this file current
 
