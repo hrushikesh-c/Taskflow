@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Taskflow.Api.Tests/Taskflow.Api.Tests.csproj" />
   <Project Path="Taskflow.Api/Taskflow.Api.csproj" />
 </Solution>

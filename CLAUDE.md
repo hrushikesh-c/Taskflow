@@ -58,6 +58,7 @@ Run from the repo root:
 
 ```bash
 dotnet build Taskflow.slnx
+dotnet test Taskflow.slnx
 dotnet run --project Taskflow.Api --launch-profile https   # https://localhost:7190, http://localhost:5130
 dotnet ef migrations add <Name> --project Taskflow.Api
 dotnet ef database update --project Taskflow.Api
@@ -65,7 +66,7 @@ dotnet ef database update --project Taskflow.Api
 
 - OpenAPI document (Development only): `/openapi/v1.json`
 - Manual requests: `Taskflow.Api/Taskflow.Api.http`
-- There is no test project yet. Add its command here when it exists.
+- Tests: `Taskflow.Api.Tests` (NUnit). Integration tests will need Docker running.
 
 ## Backend conventions
 
@@ -123,13 +124,15 @@ Later, do not build or scaffold yet: organisation chat, pinned project notes, do
 
 | When                          | What                                                              | Done |
 | ----------------------------- | ----------------------------------------------------------------- | ---- |
-| Now                           | Add `ci.yml` and this file through the first pull request         | [ ]  |
-| After CI first passes         | Ruleset on `main`: require a pull request and the `backend` check | [ ]  |
-| With the first test project   | Add it to `Taskflow.slnx`; confirm the CI log shows tests running | [ ]  |
+| Now                           | Add `ci.yml` and this file through the first pull request         | [x]  |
+| After CI first passes         | Ruleset on `main`: require a pull request and the `backend` check | [x]  |
+| With the first test project   | Add it to `Taskflow.slnx`; confirm the CI log shows tests running | [x]  |
 | With the first Angular commit | Add a `frontend` job, then make it a required check               | [ ]  |
 | When a host is chosen         | Deploy from `main` after CI passes (CD)                           | [ ]  |
 
 Remind me when a row becomes due. Don't set up later rows early. AI review stays on request only, never automatic or required.
+
+Later, each as its own PR: CodeQL code scanning after JWT auth, then a coverage report and minimum-coverage rule after the endpoint tests.
 
 ### Decisions made
 
@@ -158,4 +161,3 @@ Found by reading the code, not by running it. Reproduce each with a failing test
 ## Keeping this file current
 
 When a decision is made, a command changes or a milestone finishes, propose the edit to this file. Keep it short.
-

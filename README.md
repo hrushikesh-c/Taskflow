@@ -109,6 +109,7 @@ Taskflow.Api/
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - PostgreSQL
 - EF Core CLI: `dotnet tool install --global dotnet-ef`
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), to run the tests
 
 ### Setup
 
@@ -130,6 +131,14 @@ dotnet run --launch-profile https
 The API runs at `https://localhost:7190`. In Development, the OpenAPI document is at `/openapi/v1.json`.
 
 You can try the endpoints with `Taskflow.Api.http` in Visual Studio, Rider or VS Code (REST Client).
+
+### Running tests
+
+Integration tests start a PostgreSQL 19 container with Testcontainers, so Docker must be running.
+
+```bash
+dotnet test Taskflow.slnx
+```
 
 ## Roadmap
 
