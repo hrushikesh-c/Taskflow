@@ -1,5 +1,6 @@
 using Testcontainers.PostgreSql;
 
+// Root namespace on purpose: a SetUpFixture only covers tests in its namespace and below.
 namespace Taskflow.Api.Tests;
 
 [SetUpFixture]
