@@ -58,6 +58,7 @@ Run from the repo root:
 
 ```bash
 dotnet build Taskflow.slnx
+dotnet test Taskflow.slnx
 dotnet run --project Taskflow.Api --launch-profile https   # https://localhost:7190, http://localhost:5130
 dotnet ef migrations add <Name> --project Taskflow.Api
 dotnet ef database update --project Taskflow.Api
@@ -65,7 +66,7 @@ dotnet ef database update --project Taskflow.Api
 
 - OpenAPI document (Development only): `/openapi/v1.json`
 - Manual requests: `Taskflow.Api/Taskflow.Api.http`
-- There is no test project yet. Add its command here when it exists.
+- Tests: `Taskflow.Api.Tests` (NUnit). Integration tests will need Docker running.
 
 ## Backend conventions
 
