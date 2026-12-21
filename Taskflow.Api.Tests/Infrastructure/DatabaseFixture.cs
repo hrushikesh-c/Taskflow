@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using Taskflow.Api.Data;
 using Testcontainers.PostgreSql;
 
 // Root namespace on purpose: a SetUpFixture only covers tests in its namespace and below.
@@ -15,8 +17,26 @@ public class DatabaseFixture
     {
         await _container.StartAsync();
         ConnectionString = _container.GetConnectionString();
+
+        await using TaskFlowDbContext context = CreateDbContext();
+        await context.Database.MigrateAsync();
     }
 
     [OneTimeTearDown]
     public async Task StopDatabaseAsync() => await _container.DisposeAsync();
+
+    public static async Task ResetDatabaseAsync()
+    {
+        await using TaskFlowDbContext context = CreateDbContext();
+        await context.Database.ExecuteSqlRawAsync("TRUNCATE TABLE \"TaskItems\", \"Projects\" RESTART IDENTITY CASCADE;");
+    }
+
+    private static TaskFlowDbContext CreateDbContext()
+    {
+        DbContextOptions<TaskFlowDbContext> options = new DbContextOptionsBuilder<TaskFlowDbContext>()
+            .UseNpgsql(ConnectionString)
+            .Options;
+
+        return new TaskFlowDbContext(options);
+    }
 }
