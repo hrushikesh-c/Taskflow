@@ -126,7 +126,7 @@ Later, do not build or scaffold yet: organisation chat, pinned project notes, do
 | ----------------------------- | ----------------------------------------------------------------- | ---- |
 | Now                           | Add `ci.yml` and this file through the first pull request         | [x]  |
 | After CI first passes         | Ruleset on `main`: require a pull request and the `backend` check | [x]  |
-| With the first test project   | Add it to `Taskflow.slnx`; confirm the CI log shows tests running | [ ]  |
+| With the first test project   | Add it to `Taskflow.slnx`; confirm the CI log shows tests running | [x]  |
 | With the first Angular commit | Add a `frontend` job, then make it a required check               | [ ]  |
 | When a host is chosen         | Deploy from `main` after CI passes (CD)                           | [ ]  |
 
