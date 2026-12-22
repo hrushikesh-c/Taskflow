@@ -7,7 +7,7 @@ Users can create projects, break them into tasks, and track the status of each.
 
 ## Features
 
-- **Projects:** create, read, update and delete projects, each with its own status (`Planning`, `Active`).
+- **Projects:** create, read, update and delete projects, each with its own status (`Planning`, `Active`, `Completed`, `OnHold`, `Archived`).
 - **Tasks:** each project has its own tasks with independent statuses (`Pending`, `InProgress`, `Completed`, `Cancelled`) and optional due dates.
 - **Filtering, sorting and pagination:** filter projects by status, sort by name, status or creation date, and page through results.
 - **Request validation:** DTO-level validation with clear error messages.

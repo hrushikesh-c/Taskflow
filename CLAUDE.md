@@ -161,7 +161,6 @@ Mostly found by reading the code. Reproduce each with a failing test before fixi
 - **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset probably returns 500, because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
 - **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500).
 - **Exception middleware:** when the response has already started, it uses `throw exception;`, which loses the original stack trace, and it skips logging.
-- **Project status:** only `Planning` and `Active` are allowed, so a project can never be completed.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
 - **Task order:** `GET /api/projects/{id}/with-taskItems` returns tasks in no fixed order (no `OrderBy` on the `Include`).
 - **Route constraints:** `PUT` and `DELETE /api/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so `id = 0` gives different 404 bodies.
