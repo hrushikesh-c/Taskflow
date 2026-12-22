@@ -11,7 +11,6 @@ root = true
 
 [*]
 charset = utf-8
-end_of_line = crlf
 insert_final_newline = true
 trim_trailing_whitespace = true
 indent_style = space
@@ -28,18 +27,19 @@ indent_style = space
 indent_size = 4
 tab_width = 4
 
-# Braces: Allman style
-# Classes, methods and control blocks use new lines.
-# Properties and accessors remain inline.
-csharp_new_line_before_open_brace = types, methods, control_blocks, anonymous_methods, lambdas, accessors
+# Braces: Allman style, every opening brace on its own line
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
 
 # Object initializers
 csharp_new_line_before_members_in_object_initializers = true
 csharp_indent_braces = false
 
-# Preserve single-line expressions and properties
+# Keep { get; set; } on one line, but put each statement on its own line
 csharp_preserve_single_line_blocks = true
-csharp_preserve_single_line_statements = true
+csharp_preserve_single_line_statements = false
 
 # Switch formatting
 csharp_indent_case_contents = true
@@ -71,6 +71,11 @@ csharp_style_namespace_declarations = file_scoped:warning
 # Using directives
 dotnet_sort_system_directives_first = true
 dotnet_separate_import_directive_groups = false
+csharp_using_directive_placement = outside_namespace:warning
+
+# Line layout
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+dotnet_style_allow_multiple_blank_lines_experimental = false:warning
 
 # ----------------------------------------------------------
 # Naming Conventions
@@ -86,6 +91,14 @@ dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 
 dotnet_naming_style.underscore_camel_case.required_prefix = _
 dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+
+# Constants: PascalCase
+dotnet_naming_rule.constants_should_be_pascal_case.severity = warning
+dotnet_naming_rule.constants_should_be_pascal_case.symbols = constants
+dotnet_naming_rule.constants_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
 
 # Public members: PascalCase
 dotnet_naming_rule.public_members_should_be_pascal_case.severity = warning
@@ -156,3 +169,10 @@ indent_size = 2
 [*.md]
 trim_trailing_whitespace = false
 insert_final_newline = true
+
+# ----------------------------------------------------------
+# Generated code
+# ----------------------------------------------------------
+
+[**/Migrations/*.cs]
+generated_code = true
