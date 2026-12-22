@@ -11,7 +11,7 @@ using Taskflow.Api.Data;
 
 namespace Taskflow.Api.Migrations
 {
-    [DbContext(typeof(TaskFlowDbContext))]
+    [DbContext(typeof(TaskflowDbContext))]
     [Migration("20261121091603_AddTaskItemRelationship")]
     partial class AddTaskItemRelationship
     {

@@ -3,9 +3,9 @@ using Taskflow.Api.Models;
 
 namespace Taskflow.Api.Data;
 
-public class TaskFlowDbContext : DbContext
+public class TaskflowDbContext : DbContext
 {
-    public TaskFlowDbContext(DbContextOptions<TaskFlowDbContext> options) : base(options)
+    public TaskflowDbContext(DbContextOptions<TaskflowDbContext> options) : base(options)
     {
     }
 

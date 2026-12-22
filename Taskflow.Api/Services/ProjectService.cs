@@ -9,9 +9,9 @@ namespace Taskflow.Api.Services;
 
 public class ProjectService : IProjectService
 {
-    private readonly TaskFlowDbContext _context;
+    private readonly TaskflowDbContext _context;
 
-    public ProjectService(TaskFlowDbContext context)
+    public ProjectService(TaskflowDbContext context)
     {
         _context = context;
     }

@@ -1,4 +1,4 @@
-# TaskFlow
+# Taskflow
 
 Project management system: projects with statuses, tasks inside them, later org chat and document Q&A.
 A learning and portfolio project. I must be able to explain every line in an interview, so my understanding matters more than speed.
@@ -70,7 +70,7 @@ dotnet ef database update --project Taskflow.Api
 
 ## Backend conventions
 
-Request flow: Controller -> Service (behind an interface) -> `TaskFlowDbContext`.
+Request flow: Controller -> Service (behind an interface) -> `TaskflowDbContext`.
 
 - **Controllers** map DTOs to entities and back (`MapToResponse`) and choose the status code. No `DbContext` or business rules here.
 - **Services** take and return entities. "Not found" is `null` or `false`, which the controller turns into a 404. Register them as scoped in `Program.cs`.

@@ -18,7 +18,7 @@ public class DatabaseFixture
         await _container.StartAsync();
         ConnectionString = _container.GetConnectionString();
 
-        await using TaskFlowDbContext context = CreateDbContext();
+        await using TaskflowDbContext context = CreateDbContext();
         await context.Database.MigrateAsync();
     }
 
@@ -27,16 +27,16 @@ public class DatabaseFixture
 
     public static async Task ResetDatabaseAsync()
     {
-        await using TaskFlowDbContext context = CreateDbContext();
+        await using TaskflowDbContext context = CreateDbContext();
         await context.Database.ExecuteSqlRawAsync("TRUNCATE TABLE \"TaskItems\", \"Projects\" RESTART IDENTITY CASCADE;");
     }
 
-    private static TaskFlowDbContext CreateDbContext()
+    private static TaskflowDbContext CreateDbContext()
     {
-        DbContextOptions<TaskFlowDbContext> options = new DbContextOptionsBuilder<TaskFlowDbContext>()
+        DbContextOptions<TaskflowDbContext> options = new DbContextOptionsBuilder<TaskflowDbContext>()
             .UseNpgsql(ConnectionString)
             .Options;
 
-        return new TaskFlowDbContext(options);
+        return new TaskflowDbContext(options);
     }
 }

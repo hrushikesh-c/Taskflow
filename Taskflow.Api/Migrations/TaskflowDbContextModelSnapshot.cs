@@ -10,8 +10,8 @@ using Taskflow.Api.Data;
 
 namespace Taskflow.Api.Migrations
 {
-    [DbContext(typeof(TaskFlowDbContext))]
-    partial class TaskFlowDbContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(TaskflowDbContext))]
+    partial class TaskflowDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
