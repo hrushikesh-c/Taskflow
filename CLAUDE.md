@@ -114,7 +114,7 @@ Git setup, then tests, come first. This order replaces the one in the README roa
 
 0. **Git setup** (see below), before any new feature code
 1. **Tests:** project setup (done), then endpoint tests written with each contract change below
-2. **API contract redesign**, in small PRs, each with tests: status enums (PR 3, done), code style (PR 4), ProblemDetails for errors (PR 5), drop `ApiResponse<T>` (PR 6), routes and queries (PR 7), UUIDv7 IDs and schema (PR 8). Then platform hygiene (PR 9) and one PR per known issue
+2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors, drop `ApiResponse<T>`, routes and queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
 3. **JWT authentication**, with tests
 4. **Angular frontend:** login, then projects, then tasks
 
@@ -159,8 +159,9 @@ Give a recommendation when we reach each one. Don't decide silently.
 
 Mostly found by reading the code. Reproduce each with a failing test before fixing it. Remove it from this list once fixed.
 
-- **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset probably returns 500, because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
-- **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500).
+- **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset returns 500 (confirmed), because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
+- **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500, confirmed).
+- **Numeric status filter:** `GET /api/projects?status=1` is accepted, while request bodies reject numeric statuses with a 400.
 - **Exception middleware:** when the response has already started, it uses `throw exception;`, which loses the original stack trace, and it skips logging.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
 - **Task order:** `GET /api/projects/{id}/with-taskItems` returns tasks in no fixed order (no `OrderBy` on the `Include`).
