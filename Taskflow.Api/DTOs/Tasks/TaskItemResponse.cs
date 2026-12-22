@@ -1,3 +1,5 @@
+using Taskflow.Api.Models;
+
 namespace Taskflow.Api.DTOs.Tasks;
 
 public class TaskItemResponse
@@ -8,7 +10,7 @@ public class TaskItemResponse
 
     public string Description { get; set; } = string.Empty;
 
-    public string Status { get; set; } = string.Empty;
+    public TaskItemStatus Status { get; set; } = TaskItemStatus.Pending;
 
     public DateTime? DueDate { get; set; }
 }
