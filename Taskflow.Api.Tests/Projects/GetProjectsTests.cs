@@ -1,6 +1,8 @@
+using System.Net;
 using System.Net.Http.Json;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
+using Taskflow.Api.Models;
 using Taskflow.Api.Tests.Infrastructure;
 
 namespace Taskflow.Api.Tests.Projects;
@@ -20,5 +22,30 @@ public class GetProjectsTests : IntegrationTestBase
             Assert.That(body.Data!.Items, Is.Empty);
             Assert.That(body.Data!.TotalRecords, Is.EqualTo(0));
         }
+    }
+
+    [Test]
+    public async Task GetAll_FilteredByStatus_ReturnsOnlyMatching()
+    {
+        await Client.CreateProjectAsync("Active one", ProjectStatus.Active);
+        ProjectResponse completed = await Client.CreateProjectAsync("Done one", ProjectStatus.Completed);
+
+        HttpResponseMessage response = await Client.GetAsync("/api/projects?status=completed");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        PagedResponse<ProjectResponse> page = await response.ReadDataAsync<PagedResponse<ProjectResponse>>();
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(page.TotalRecords, Is.EqualTo(1));
+            Assert.That(page.Items.Single().Id, Is.EqualTo(completed.Id));
+        }
+    }
+
+    [Test]
+    public async Task GetAll_WithUnknownStatus_ReturnsBadRequest()
+    {
+        HttpResponseMessage response = await Client.GetAsync("/api/projects?status=Foo");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
     }
 }
