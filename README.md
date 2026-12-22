@@ -130,7 +130,7 @@ dotnet run --launch-profile https
 
 The API runs at `https://localhost:7190`. In Development, the OpenAPI document is at `/openapi/v1.json`.
 
-You can try the endpoints with `Taskflow.Api.http` in Visual Studio, Rider or VS Code (REST Client).
+You can try the endpoints with `Taskflow.Api.http` in VS Code (REST Client extension). Run the setup requests at the top first.
 
 ### Running tests
 

@@ -87,11 +87,11 @@ Request flow: Controller -> Service (behind an interface) -> `TaskflowDbContext`
 
 Errors do not all use `ApiResponse<T>`. The frontend must handle:
 
-| Case                                    | Body                                   |
-| --------------------------------------- | -------------------------------------- |
-| Not found, from a controller            | `ApiResponse<T>` with `success: false` |
-| 400 validation, from `[ApiController]`  | `ValidationProblemDetails`             |
-| 500, from `ExceptionHandlingMiddleware` | `ProblemDetails` with `traceId`        |
+| Case                                    | Body                                      |
+| --------------------------------------- | ----------------------------------------- |
+| Not found, from a controller            | `ApiResponse<T>` with `success: false`    |
+| 400 validation, from `[ApiController]`  | `ValidationProblemDetails` with `traceId` |
+| 500, from `GlobalExceptionHandler`      | `ProblemDetails` with `traceId`           |
 
 ## Migrations and secrets
 
@@ -162,11 +162,9 @@ Mostly found by reading the code. Reproduce each with a failing test before fixi
 - **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset returns 500 (confirmed), because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
 - **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500, confirmed).
 - **Numeric status filter:** `GET /api/projects?status=1` is accepted, while request bodies reject numeric statuses with a 400.
-- **Exception middleware:** when the response has already started, it uses `throw exception;`, which loses the original stack trace, and it skips logging.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
 - **Task order:** `GET /api/projects/{id}/with-taskItems` returns tasks in no fixed order (no `OrderBy` on the `Include`).
 - **Route constraints:** `PUT` and `DELETE /api/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so `id = 0` gives different 404 bodies.
-- **Trace IDs:** 400 validation responses carry the W3C trace ID (`00-…`), not the `X-Correlation-ID`. 500 responses use the correlation ID, so the frontend can't match a validation error to logs.
 - **Lost updates:** no concurrency token, so concurrent `PUT`s silently overwrite each other.
 - **Cancellation:** no `CancellationToken` is passed to EF, and a client disconnect is logged as a 500.
 
