@@ -7,9 +7,9 @@ namespace Taskflow.Api.Services;
 
 public class TaskItemService : ITaskItemService
 {
-    private readonly TaskFlowDbContext _context; 
+    private readonly TaskflowDbContext _context;
 
-    public TaskItemService(TaskFlowDbContext context)
+    public TaskItemService(TaskflowDbContext context)
     {
         _context = context;
     }
@@ -18,12 +18,13 @@ public class TaskItemService : ITaskItemService
     {
         bool projectExist = await _context.Projects.AnyAsync(p => p.Id == projectId);
 
-        if (!projectExist) return null;
+        if (!projectExist)
+            return null;
 
         taskItem.ProjectId = projectId;
 
         _context.TaskItems.Add(taskItem);
-        
+
         await _context.SaveChangesAsync();
 
         return taskItem;
@@ -36,7 +37,8 @@ public class TaskItemService : ITaskItemService
             .Include(p => p.TaskItems)
             .FirstOrDefaultAsync(p => p.Id == projectId);
 
-        if(project is null) return null;
+        if (project is null)
+            return null;
 
         return project.TaskItems
             .OrderBy(i => i.Id)
@@ -47,19 +49,20 @@ public class TaskItemService : ITaskItemService
     {
         return await _context.TaskItems
             .AsNoTracking()
-            .FirstOrDefaultAsync(i => 
-                i.Id == taskItemId && 
+            .FirstOrDefaultAsync(i =>
+                i.Id == taskItemId &&
                 i.ProjectId == projectId);
     }
-    
+
     public async Task<TaskItem?> UpdateAsync(int projectId, int taskItemId, TaskItem updatedTaskItem)
     {
         var existingTaskItem = await _context.TaskItems
-            .FirstOrDefaultAsync(i => 
-                i.Id == taskItemId && 
+            .FirstOrDefaultAsync(i =>
+                i.Id == taskItemId &&
                 i.ProjectId == projectId);
 
-        if(existingTaskItem is null) return null;
+        if (existingTaskItem is null)
+            return null;
 
         existingTaskItem.Title = updatedTaskItem.Title;
         existingTaskItem.Description = updatedTaskItem.Description;
@@ -74,11 +77,12 @@ public class TaskItemService : ITaskItemService
     public async Task<bool> DeleteAsync(int projectId, int taskItemId)
     {
         var taskItem = await _context.TaskItems
-            .FirstOrDefaultAsync(i => 
-                i.Id == taskItemId && 
+            .FirstOrDefaultAsync(i =>
+                i.Id == taskItemId &&
                 i.ProjectId == projectId);
 
-        if(taskItem is null) return false;
+        if (taskItem is null)
+            return false;
 
         _context.TaskItems.Remove(taskItem);
 

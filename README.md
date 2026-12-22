@@ -1,4 +1,4 @@
-# TaskFlow
+# Taskflow
 
 A project management REST API built with **ASP.NET Core (.NET 10)**, **Entity Framework Core** and **PostgreSQL**.
 Users can create projects, break them into tasks, and track the status of each.
@@ -30,7 +30,7 @@ Users can create projects, break them into tasks, and track the status of each.
 Taskflow.Api/
 ├── Controllers/   # HTTP endpoints (Projects, TaskItems)
 ├── Services/      # Business logic behind interfaces (IProjectService, ITaskItemService)
-├── Data/          # TaskFlowDbContext and relationship configuration
+├── Data/          # TaskflowDbContext and relationship configuration
 ├── Models/        # EF Core entities (Project, TaskItem)
 ├── DTOs/          # Request/response contracts, kept separate from entities
 ├── Middleware/    # Exception handling and correlation ID middleware

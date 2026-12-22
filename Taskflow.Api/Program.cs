@@ -30,7 +30,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "Configure it using .Net user-secrets or environment variables.");
 }
 
-builder.Services.AddDbContext<TaskFlowDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<TaskflowDbContext>(options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 

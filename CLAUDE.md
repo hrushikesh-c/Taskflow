@@ -1,4 +1,4 @@
-# TaskFlow
+# Taskflow
 
 Project management system: projects with statuses, tasks inside them, later org chat and document Q&A.
 A learning and portfolio project. I must be able to explain every line in an interview, so my understanding matters more than speed.
@@ -59,6 +59,7 @@ Run from the repo root:
 ```bash
 dotnet build Taskflow.slnx
 dotnet test Taskflow.slnx
+dotnet format Taskflow.slnx   # CI fails if the code isn't formatted
 dotnet run --project Taskflow.Api --launch-profile https   # https://localhost:7190, http://localhost:5130
 dotnet ef migrations add <Name> --project Taskflow.Api
 dotnet ef database update --project Taskflow.Api
@@ -70,7 +71,7 @@ dotnet ef database update --project Taskflow.Api
 
 ## Backend conventions
 
-Request flow: Controller -> Service (behind an interface) -> `TaskFlowDbContext`.
+Request flow: Controller -> Service (behind an interface) -> `TaskflowDbContext`.
 
 - **Controllers** map DTOs to entities and back (`MapToResponse`) and choose the status code. No `DbContext` or business rules here.
 - **Services** take and return entities. "Not found" is `null` or `false`, which the controller turns into a 404. Register them as scoped in `Program.cs`.
@@ -113,7 +114,7 @@ Git setup, then tests, come first. This order replaces the one in the README roa
 
 0. **Git setup** (see below), before any new feature code
 1. **Tests:** project setup (done), then endpoint tests written with each contract change below
-2. **API contract redesign**, one PR at a time, each with tests: response contract (PR 3), routes and queries (PR 4), UUIDv7 IDs and schema (PR 5). Then platform hygiene (PR 6) and one PR per known issue
+2. **API contract redesign**, in small PRs, each with tests: status enums (PR 3, done), code style (PR 4), ProblemDetails for errors (PR 5), drop `ApiResponse<T>` (PR 6), routes and queries (PR 7), UUIDv7 IDs and schema (PR 8). Then platform hygiene (PR 9) and one PR per known issue
 3. **JWT authentication**, with tests
 4. **Angular frontend:** login, then projects, then tasks
 

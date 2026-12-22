@@ -8,18 +8,19 @@ namespace Taskflow.Api.Tests.Projects;
 
 public class CreateProjectTests : IntegrationTestBase
 {
-    private const string _url = "/api/projects";
+    private const string Url = "/api/projects";
 
     [Test]
     public async Task Create_WithValidRequest_ReturnsCreatedProject()
     {
-        CreateProjectRequest request = new CreateProjectRequest {
+        CreateProjectRequest request = new CreateProjectRequest
+        {
             Name = "New Project",
             Description = "A new project.",
             Status = ProjectStatus.Active
         };
 
-        HttpResponseMessage response = await Client.PostAsJsonAsync(_url, request);
+        HttpResponseMessage response = await Client.PostAsJsonAsync(Url, request);
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
         ProjectResponse created = await response.ReadDataAsync<ProjectResponse>();
@@ -40,7 +41,7 @@ public class CreateProjectTests : IntegrationTestBase
     {
         CreateProjectRequest request = new() { Name = "Project", Status = status };
 
-        HttpResponseMessage response = await Client.PostAsJsonAsync(_url, request);
+        HttpResponseMessage response = await Client.PostAsJsonAsync(Url, request);
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
         ProjectResponse created = await response.ReadDataAsync<ProjectResponse>();
@@ -50,7 +51,7 @@ public class CreateProjectTests : IntegrationTestBase
     [Test]
     public async Task Create_WithoutStatus_DefaultsToPlanning()
     {
-        HttpResponseMessage response = await Client.PostRawJsonAsync(_url, """{"name":"Project"}""");
+        HttpResponseMessage response = await Client.PostRawJsonAsync(Url, """{"name":"Project"}""");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
         ProjectResponse created = await response.ReadDataAsync<ProjectResponse>();
@@ -60,7 +61,7 @@ public class CreateProjectTests : IntegrationTestBase
     [Test]
     public async Task Create_WithLowercaseStatus_IsAccepted()
     {
-        HttpResponseMessage response = await Client.PostRawJsonAsync(_url, """{"name":"Project","status":"onHold"}""");
+        HttpResponseMessage response = await Client.PostRawJsonAsync(Url, """{"name":"Project","status":"onHold"}""");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
         ProjectResponse created = await response.ReadDataAsync<ProjectResponse>();
@@ -76,7 +77,7 @@ public class CreateProjectTests : IntegrationTestBase
     {
         string json = $$"""{"name":"Project","status":{{statusJson}}}""";
 
-        HttpResponseMessage response = await Client.PostRawJsonAsync(_url, json);
+        HttpResponseMessage response = await Client.PostRawJsonAsync(Url, json);
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
     }
@@ -84,7 +85,7 @@ public class CreateProjectTests : IntegrationTestBase
     [Test]
     public async Task Create_ResponseSerializesStatusAsString()
     {
-        HttpResponseMessage response = await Client.PostAsJsonAsync(_url, new CreateProjectRequest { Name = "Project", Status = ProjectStatus.OnHold });
+        HttpResponseMessage response = await Client.PostAsJsonAsync(Url, new CreateProjectRequest { Name = "Project", Status = ProjectStatus.OnHold });
 
         string body = await response.Content.ReadAsStringAsync();
         Assert.That(body, Does.Contain("\"status\":\"OnHold\""));

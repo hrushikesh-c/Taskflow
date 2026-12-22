@@ -30,12 +30,12 @@ public class TaskItemsController : ControllerBase
         };
     }
 
-
     // POST: api/projects/{projectId}/taskItems
     [HttpPost]
     public async Task<ActionResult<ApiResponse<TaskItemResponse>>> Create([FromRoute] int projectId, [FromBody] CreateTaskItemRequest request)
     {
-        var taskItem = new TaskItem() {
+        var taskItem = new TaskItem()
+        {
             Title = request.Title,
             Description = request.Description,
             Status = request.Status,
@@ -44,7 +44,7 @@ public class TaskItemsController : ControllerBase
 
         var createdTaskItem = await _taskItemService.CreateAsync(projectId, taskItem);
 
-        if(createdTaskItem is null)
+        if (createdTaskItem is null)
         {
             var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("Project not found.");
 
@@ -61,14 +61,13 @@ public class TaskItemsController : ControllerBase
             apiResponse);
     }
 
-
     // GET: api/projects/{projectID}/taskItems
     [HttpGet]
     public async Task<ActionResult<ApiResponse<List<TaskItemResponse>>>> GetAll([FromRoute] int projectId)
     {
         var taskItems = await _taskItemService.GetAllByProjectIdAsync(projectId);
 
-        if(taskItems is null)
+        if (taskItems is null)
         {
             var errorResponse = ApiResponseHelper.CreateErrorResponse<List<TaskItemResponse>>("Project not found.");
 
@@ -76,12 +75,11 @@ public class TaskItemsController : ControllerBase
         }
 
         var response = taskItems.Select(MapToResponse).ToList();
-        
+
         var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "TaskItems retrieved successfully.");
 
         return Ok(apiResponse);
     }
-
 
     // GET: api/projects/{projectId}/taskItems/{taskItemId}
     [HttpGet("{taskItemId:int:min(1)}")]
@@ -107,7 +105,8 @@ public class TaskItemsController : ControllerBase
     [HttpPut("{taskItemId:int:min(1)}")]
     public async Task<ActionResult<ApiResponse<TaskItemResponse>>> Update([FromRoute] int projectId, [FromRoute] int taskItemId, [FromBody] UpdateTaskItemRequest request)
     {
-        var updatedTaskItem = new TaskItem() {
+        var updatedTaskItem = new TaskItem()
+        {
             Title = request.Title,
             Description = request.Description,
             Status = request.Status!.Value,
@@ -116,7 +115,7 @@ public class TaskItemsController : ControllerBase
 
         var taskItem = await _taskItemService.UpdateAsync(projectId, taskItemId, updatedTaskItem);
 
-        if(taskItem is null)
+        if (taskItem is null)
         {
             var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("TaskItem not found.");
 
@@ -136,7 +135,7 @@ public class TaskItemsController : ControllerBase
     {
         bool isDeleted = await _taskItemService.DeleteAsync(projectId, taskItemId);
 
-        if(!isDeleted)
+        if (!isDeleted)
         {
             var errorResponse = ApiResponseHelper.CreateErrorResponse<bool>("TaskItem not found.");
 

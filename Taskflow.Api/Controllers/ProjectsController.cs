@@ -21,7 +21,8 @@ public class ProjectsController : ControllerBase
 
     private static ProjectResponse MapToResponse(Project project)
     {
-        return new ProjectResponse {
+        return new ProjectResponse
+        {
             Id = project.Id,
             Name = project.Name,
             Description = project.Description,
@@ -30,12 +31,12 @@ public class ProjectsController : ControllerBase
         };
     }
 
-
     // POST: api/projects
     [HttpPost]
     public async Task<ActionResult<ApiResponse<ProjectResponse>>> Create([FromBody] CreateProjectRequest request)
     {
-        var project = new Project {
+        var project = new Project
+        {
             Name = request.Name,
             Description = request.Description,
             Status = request.Status
@@ -53,14 +54,14 @@ public class ProjectsController : ControllerBase
             apiResponse);
     }
 
-
     // GET: api/projects
     [HttpGet]
     public async Task<ActionResult<ApiResponse<PagedResponse<ProjectResponse>>>> GetAll([FromQuery] ProjectQueryParameters query)
     {
         var pagedProjects = await _projectService.GetAllFromDatabaseAsync(query);
 
-        var pagedResponse = new PagedResponse<ProjectResponse> {
+        var pagedResponse = new PagedResponse<ProjectResponse>
+        {
             Items = pagedProjects.Items.Select(MapToResponse).ToList(),
             PageNumber = pagedProjects.PageNumber,
             PageSize = pagedProjects.PageSize,
@@ -72,7 +73,6 @@ public class ProjectsController : ControllerBase
 
         return Ok(apiResponse);
     }
-
 
     // GET: api/projects/{id}
     [HttpGet("{id:int:min(1)}")]
@@ -94,7 +94,6 @@ public class ProjectsController : ControllerBase
         return Ok(apiResponse);
     }
 
-
     // GET: api/projects/{id}/with-taskItems
     [HttpGet("{id:int:min(1)}/with-taskItems")]
     public async Task<ActionResult<ApiResponse<ProjectWithTasksResponse>>> GetProjectWithTaskItems([FromRoute] int id)
@@ -108,13 +107,15 @@ public class ProjectsController : ControllerBase
             return NotFound(errorResponse);
         }
 
-        var response = new ProjectWithTasksResponse {
+        var response = new ProjectWithTasksResponse
+        {
             Id = project.Id,
             Name = project.Name,
             Description = project.Description,
             Status = project.Status,
             CreatedAtUtc = project.CreatedAtUtc,
-            TaskItems = project.TaskItems.Select(task => new TaskItemResponse {
+            TaskItems = project.TaskItems.Select(task => new TaskItemResponse
+            {
                 Id = task.Id,
                 Title = task.Title,
                 Description = task.Description,
@@ -128,12 +129,12 @@ public class ProjectsController : ControllerBase
         return Ok(apiResponse);
     }
 
-
     // PUT: api/projects/{id}
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ApiResponse<ProjectResponse>>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
     {
-        var projectToUpdate = new Project {
+        var projectToUpdate = new Project
+        {
             Name = request.Name,
             Description = request.Description,
             Status = request.Status!.Value
@@ -154,7 +155,6 @@ public class ProjectsController : ControllerBase
 
         return Ok(apiResponse);
     }
-
 
     // DELETE: api/projects/{id}
     [HttpDelete("{id:int}")]
