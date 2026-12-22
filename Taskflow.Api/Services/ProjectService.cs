@@ -36,7 +36,8 @@ public class ProjectService : IProjectService
             projects = projects.Where(project => project.Status == status);
         }
 
-        projects = query.SortBy?.ToLowerInvariant() switch {
+        projects = query.SortBy?.ToLowerInvariant() switch
+        {
             "name" => string.Equals(
                 query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
                     ? projects.OrderByDescending(p => p.Name).ThenBy(p => p.Id)
@@ -62,7 +63,8 @@ public class ProjectService : IProjectService
             .Take(query.PageSize)
             .ToListAsync();
 
-        return new PagedResponse<Project> {
+        return new PagedResponse<Project>
+        {
             Items = pagedProjects,
             PageNumber = query.PageNumber,
             PageSize = query.PageSize,
@@ -90,7 +92,8 @@ public class ProjectService : IProjectService
     {
         var existingProject = await _context.Projects.FindAsync(id);
 
-        if (existingProject is null) return null;
+        if (existingProject is null)
+            return null;
 
         existingProject.Name = updatedProject.Name;
         existingProject.Description = updatedProject.Description;
@@ -105,7 +108,8 @@ public class ProjectService : IProjectService
     {
         var project = await _context.Projects.FindAsync(id);
 
-        if (project is null) return false;
+        if (project is null)
+            return false;
 
         _context.Projects.Remove(project);
 

@@ -13,7 +13,8 @@ public class CreateProjectTests : IntegrationTestBase
     [Test]
     public async Task Create_WithValidRequest_ReturnsCreatedProject()
     {
-        CreateProjectRequest request = new CreateProjectRequest {
+        CreateProjectRequest request = new CreateProjectRequest
+        {
             Name = "New Project",
             Description = "A new project.",
             Status = ProjectStatus.Active
