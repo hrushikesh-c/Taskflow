@@ -202,7 +202,7 @@ Content-Type: application/json
 {
     "name": "Invalid Status Project",
     "description": "Testing invalid status",
-    "status": "Completed"
+    "status": "Foo"
 }
 
 ### Validation - Valid Request
@@ -275,7 +275,7 @@ Content-Type: application/json
 {
     "name": "TaskFlow Enterprise",
     "description": "Updated description",
-    "status": "Completed"
+    "status": "Foo"
 }
 
 ### Update with name exceeding 100 characters

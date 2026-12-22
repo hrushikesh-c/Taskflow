@@ -21,7 +21,7 @@ public class ProjectService : IProjectService
         project.CreatedAtUtc = DateTime.UtcNow;
 
         _context.Projects.Add(project);
-        
+
         await _context.SaveChangesAsync();
 
         return project;
@@ -31,10 +31,9 @@ public class ProjectService : IProjectService
     {
         IQueryable<Project> projects = _context.Projects.AsNoTracking();
 
-        if (!string.IsNullOrWhiteSpace(query.Status))
+        if (query.Status is ProjectStatus status)
         {
-            string normalizedStatus = query.Status.Trim().ToLowerInvariant();
-            projects = projects.Where(project => project.Status.ToLower() == normalizedStatus);
+            projects = projects.Where(project => project.Status == status);
         }
 
         projects = query.SortBy?.ToLowerInvariant() switch {
@@ -81,7 +80,7 @@ public class ProjectService : IProjectService
 
     public async Task<Project?> GetProjectWithTaskItemsAsync(int id)
     {
-        return  await _context.Projects
+        return await _context.Projects
             .AsNoTracking()
             .Include(p => p.TaskItems)
             .FirstOrDefaultAsync(p => p.Id == id);

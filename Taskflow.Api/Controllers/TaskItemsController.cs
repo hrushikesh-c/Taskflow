@@ -110,7 +110,7 @@ public class TaskItemsController : ControllerBase
         var updatedTaskItem = new TaskItem() {
             Title = request.Title,
             Description = request.Description,
-            Status = request.Status,
+            Status = request.Status!.Value,
             DueDate = request.DueDate
         };
 

@@ -1,10 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Taskflow.Api.Models;
 
 namespace Taskflow.Api.DTOs.Projects;
 
 public class ProjectQueryParameters
 {
-    public string? Status { get; set; }
+    public ProjectStatus? Status { get; set; }
 
     public string? SortBy { get; set; }
 

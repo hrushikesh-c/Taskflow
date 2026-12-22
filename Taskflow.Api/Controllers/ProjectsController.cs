@@ -21,8 +21,7 @@ public class ProjectsController : ControllerBase
 
     private static ProjectResponse MapToResponse(Project project)
     {
-        return new ProjectResponse
-        {
+        return new ProjectResponse {
             Id = project.Id,
             Name = project.Name,
             Description = project.Description,
@@ -102,7 +101,7 @@ public class ProjectsController : ControllerBase
     {
         var project = await _projectService.GetProjectWithTaskItemsAsync(id);
 
-        if(project == null)
+        if (project == null)
         {
             var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectWithTasksResponse>("Project not found.");
 
@@ -137,7 +136,7 @@ public class ProjectsController : ControllerBase
         var projectToUpdate = new Project {
             Name = request.Name,
             Description = request.Description,
-            Status = request.Status
+            Status = request.Status!.Value
         };
 
         var updatedProject = await _projectService.UpdateAsync(id, projectToUpdate);
