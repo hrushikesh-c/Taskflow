@@ -11,8 +11,8 @@ Users can create projects, break them into tasks, and track the status of each.
 - **Tasks:** each project has its own tasks with independent statuses (`Pending`, `InProgress`, `Completed`, `Cancelled`) and optional due dates.
 - **Filtering, sorting and pagination:** filter projects by status, sort by name, status or creation date, and page through results.
 - **Request validation:** DTO-level validation with clear error messages.
-- **Consistent API responses:** every endpoint returns a standard `ApiResponse<T>` envelope; paged results include page metadata.
-- **Global exception handling:** unhandled errors return RFC 7807 `ProblemDetails` with a trace ID. Exception details are shown only in Development.
+- **Consistent API responses:** successful requests return the resource itself, and project lists include page metadata. Deletes return `204 No Content`.
+- **Standard errors:** every error returns RFC 9457 `ProblemDetails` with a trace ID. Exception details are shown only in Development.
 - **Correlation IDs:** each request carries an `X-Correlation-ID` header, either from the caller or generated, which is used in logs and returned in the response.
 
 ## Tech stack
@@ -33,8 +33,7 @@ Taskflow.Api/
 ├── Data/          # TaskflowDbContext and relationship configuration
 ├── Models/        # EF Core entities (Project, TaskItem)
 ├── DTOs/          # Request/response contracts, kept separate from entities
-├── Middleware/    # Exception handling and correlation ID middleware
-├── Helpers/       # Shared response helpers
+├── Middleware/    # Exception handler and correlation ID middleware
 └── Migrations/    # EF Core migrations
 ```
 
@@ -76,29 +75,39 @@ Taskflow.Api/
 | PUT    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Update a task          |
 | DELETE | `/api/projects/{projectId}/taskitems/{taskItemId}` | Delete a task          |
 
-### Example response
+### Example responses
+
+`GET /api/projects` returns `200 OK`:
 
 ```json
 {
-    "success": true,
-    "message": "Projects retrieved successfully.",
-    "data": {
-        "items": [
-            {
-                "id": 1,
-                "name": "Website redesign",
-                "description": "Q1 refresh",
-                "status": "Active",
-                "createdAtUtc": "2026-11-10T10:28:29Z"
-            }
-        ],
-        "pageNumber": 1,
-        "pageSize": 10,
-        "totalRecords": 1,
-        "totalPages": 1,
-        "hasPreviousPage": false,
-        "hasNextPage": false
-    }
+    "items": [
+        {
+            "id": 1,
+            "name": "Website redesign",
+            "description": "Q1 refresh",
+            "status": "Active",
+            "createdAtUtc": "2026-11-10T10:28:29Z"
+        }
+    ],
+    "pageNumber": 1,
+    "pageSize": 10,
+    "totalRecords": 1,
+    "totalPages": 1,
+    "hasPreviousPage": false,
+    "hasNextPage": false
+}
+```
+
+`GET /api/projects/999` returns `404 Not Found`:
+
+```json
+{
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Not Found",
+    "status": 404,
+    "detail": "Project not found.",
+    "traceId": "913c096cb7914d37b7917e431b2e4d4f"
 }
 ```
 
