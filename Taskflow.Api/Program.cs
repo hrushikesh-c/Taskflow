@@ -72,6 +72,9 @@ app.UseMiddleware<CorrelationIdMiddleware>();
 
 app.UseExceptionHandler();
 
+// Adds a ProblemDetails body to errors that have none, e.g. an unknown URL or a wrong method
+app.UseStatusCodePages();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

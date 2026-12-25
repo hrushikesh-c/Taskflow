@@ -17,7 +17,6 @@ A learning and portfolio project. I must be able to explain every line in an int
 - Tell me when it disagrees with the code or with a decision we made.
 - When a step changes an endpoint, status value, setup step or roadmap item, give me the matching README edit before suggesting the commit message.
 - List a feature as done only once it works.
-- Known mismatch: it says every endpoint returns `ApiResponse<T>`, but validation errors don't (see Error shapes).
 
 ## How to work with me
 
@@ -77,7 +76,7 @@ Request flow: Controller -> Service (behind an interface) -> `TaskflowDbContext`
 - **Services** take and return entities. "Not found" is `null` or `false`, which the controller turns into a 404. Register them as scoped in `Program.cs`.
 - **No repository layer.** `DbContext` already does that job.
 - **Never return entities from the API.** Use `XxxRequest` / `XxxResponse` in `DTOs/<Feature>/`, validated with data annotations.
-- **Responses** go through `ApiResponseHelper` in an `ApiResponse<T>`. Lists that can grow use `PagedResponse<T>`.
+- **Responses** are the DTO itself, with no wrapper. Lists that can grow use `PagedResponse<T>`. Deletes return 204. For a 404, return `Problem(detail: ..., statusCode: ...)`, not `NotFound()`.
 - **Nested resources** must be queried by both IDs (`taskItemId` and `projectId`), as `TaskItemService` does.
 - **EF Core:** async calls only, `AsNoTracking()` for reads, filter and page in the database, and always order before paging.
 - **Dates** are UTC and stored as `timestamp with time zone`.
@@ -85,13 +84,14 @@ Request flow: Controller -> Service (behind an interface) -> `TaskflowDbContext`
 
 ### Error shapes
 
-Errors do not all use `ApiResponse<T>`. The frontend must handle:
+Every error is `ProblemDetails` (`application/problem+json`) with the correlation ID as `traceId`. The frontend must handle:
 
-| Case                                    | Body                                      |
-| --------------------------------------- | ----------------------------------------- |
-| Not found, from a controller            | `ApiResponse<T>` with `success: false`    |
-| 400 validation, from `[ApiController]`  | `ValidationProblemDetails` with `traceId` |
-| 500, from `GlobalExceptionHandler`      | `ProblemDetails` with `traceId`           |
+| Case                                   | Body                                     |
+| -------------------------------------- | ---------------------------------------- |
+| 404, from a controller                 | `ProblemDetails` with `detail`           |
+| 404 or 405, no matching endpoint       | `ProblemDetails` without `detail`        |
+| 400 validation, from `[ApiController]` | `ValidationProblemDetails` with `errors` |
+| 500, from `GlobalExceptionHandler`     | `ProblemDetails` with a generic `detail` |
 
 ## Migrations and secrets
 
@@ -114,7 +114,7 @@ Git setup, then tests, come first. This order replaces the one in the README roa
 
 0. **Git setup** (see below), before any new feature code
 1. **Tests:** project setup (done), then endpoint tests written with each contract change below
-2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors, drop `ApiResponse<T>`, routes and queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
+2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors (done), drop `ApiResponse<T>` (done), routes and queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
 3. **JWT authentication**, with tests
 4. **Angular frontend:** login, then projects, then tasks
 
@@ -164,7 +164,7 @@ Mostly found by reading the code. Reproduce each with a failing test before fixi
 - **Numeric status filter:** `GET /api/projects?status=1` is accepted, while request bodies reject numeric statuses with a 400.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
 - **Task order:** `GET /api/projects/{id}/with-taskItems` returns tasks in no fixed order (no `OrderBy` on the `Include`).
-- **Route constraints:** `PUT` and `DELETE /api/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so `id = 0` gives different 404 bodies.
+- **Route constraints:** `PUT` and `DELETE /api/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so for `id = 0` only `PUT` and `DELETE` return a `detail`.
 - **Lost updates:** no concurrency token, so concurrent `PUT`s silently overwrite each other.
 - **Cancellation:** no `CancellationToken` is passed to EF, and a client disconnect is logged as a 500.
 

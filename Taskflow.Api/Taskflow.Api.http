@@ -9,9 +9,9 @@
 # The automated checks are in Taskflow.Api.Tests.
 
 @baseUrl = https://localhost:7190
-@projectId = {{createProject.response.body.$.data.id}}
-@otherProjectId = {{createOtherProject.response.body.$.data.id}}
-@taskId = {{createTask.response.body.$.data.id}}
+@projectId = {{createProject.response.body.$.id}}
+@otherProjectId = {{createOtherProject.response.body.$.id}}
+@taskId = {{createTask.response.body.$.id}}
 
 ###
 # ==========================================================
@@ -267,7 +267,7 @@ GET {{baseUrl}}/api/projects/{{projectId}}
 ### [404] Get project - does not exist
 GET {{baseUrl}}/api/projects/999999
 
-### [404] Get project - ID below 1 matches no route, so the body is empty
+### [404] Get project - ID below 1 matches no route, so there is no "detail"
 GET {{baseUrl}}/api/projects/0
 
 ### [404] Get project - ID is not a number
@@ -632,7 +632,7 @@ GET {{baseUrl}}/api/projects?pageNumber=2147483647&pageSize=100
 ### [200] Numeric status in the query string - accepted here, but rejected in a request body
 GET {{baseUrl}}/api/projects?status=1
 
-### [404] Update project 0 - has a JSON body, but GET /api/projects/0 has none
+### [404] Update project 0 - has a "detail", but GET /api/projects/0 has none
 PUT {{baseUrl}}/api/projects/0
 Content-Type: application/json
 
@@ -650,7 +650,7 @@ Content-Type: application/json
 ### [404] Delete task - belongs to another project
 DELETE {{baseUrl}}/api/projects/{{otherProjectId}}/taskItems/{{taskId}}
 
-### [200] Delete task
+### [204] Delete task
 DELETE {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
 
 ### [404] Get task - it is gone
@@ -676,14 +676,14 @@ Content-Type: application/json
     "dueDate": null
 }
 
-### [200] Delete project - also deletes its tasks
+### [204] Delete project - also deletes its tasks
 DELETE {{baseUrl}}/api/projects/{{projectId}}
 
 ### [404] Get project - it is gone
 GET {{baseUrl}}/api/projects/{{projectId}}
 
 ### [404] Get its task - deleted with the project
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{createCascadeTask.response.body.$.data.id}}
+GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{createCascadeTask.response.body.$.id}}
 
 ### [404] Delete project - already deleted
 DELETE {{baseUrl}}/api/projects/{{projectId}}
@@ -693,14 +693,14 @@ DELETE {{baseUrl}}/api/projects/{{projectId}}
 # CLEANUP - deletes the remaining projects this file created
 # ==========================================================
 
-### [200] Delete the second project
-DELETE {{baseUrl}}/api/projects/{{createOtherProject.response.body.$.data.id}}
+### [204] Delete the second project
+DELETE {{baseUrl}}/api/projects/{{createOtherProject.response.body.$.id}}
 
-### [200] Delete the name-only project
-DELETE {{baseUrl}}/api/projects/{{createMinimal.response.body.$.data.id}}
+### [204] Delete the name-only project
+DELETE {{baseUrl}}/api/projects/{{createMinimal.response.body.$.id}}
 
-### [200] Delete the lowercase-status project
-DELETE {{baseUrl}}/api/projects/{{createLowercase.response.body.$.data.id}}
+### [204] Delete the lowercase-status project
+DELETE {{baseUrl}}/api/projects/{{createLowercase.response.body.$.id}}
 
-### [200] Delete the overposting project
-DELETE {{baseUrl}}/api/projects/{{createOverposted.response.body.$.data.id}}
+### [204] Delete the overposting project
+DELETE {{baseUrl}}/api/projects/{{createOverposted.response.body.$.id}}

@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
 using Taskflow.Api.DTOs.Tasks;
-using Taskflow.Api.Helpers;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -33,7 +32,7 @@ public class ProjectsController : ControllerBase
 
     // POST: api/projects
     [HttpPost]
-    public async Task<ActionResult<ApiResponse<ProjectResponse>>> Create([FromBody] CreateProjectRequest request)
+    public async Task<ActionResult<ProjectResponse>> Create([FromBody] CreateProjectRequest request)
     {
         var project = new Project
         {
@@ -46,17 +45,15 @@ public class ProjectsController : ControllerBase
 
         var response = MapToResponse(createdProject);
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project created successfully.");
-
         return CreatedAtAction(
             nameof(GetById),
             new { id = response.Id },
-            apiResponse);
+            response);
     }
 
     // GET: api/projects
     [HttpGet]
-    public async Task<ActionResult<ApiResponse<PagedResponse<ProjectResponse>>>> GetAll([FromQuery] ProjectQueryParameters query)
+    public async Task<ActionResult<PagedResponse<ProjectResponse>>> GetAll([FromQuery] ProjectQueryParameters query)
     {
         var pagedProjects = await _projectService.GetAllFromDatabaseAsync(query);
 
@@ -69,42 +66,34 @@ public class ProjectsController : ControllerBase
             TotalPages = pagedProjects.TotalPages
         };
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(pagedResponse, "Projects retrieved successfully.");
-
-        return Ok(apiResponse);
+        return Ok(pagedResponse);
     }
 
     // GET: api/projects/{id}
     [HttpGet("{id:int:min(1)}")]
-    public async Task<ActionResult<ApiResponse<ProjectResponse>>> GetById([FromRoute] int id)
+    public async Task<ActionResult<ProjectResponse>> GetById([FromRoute] int id)
     {
         var project = await _projectService.GetByIdAsync(id);
 
         if (project is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(project);
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project retrieved successfully.");
-
-        return Ok(apiResponse);
+        return Ok(response);
     }
 
     // GET: api/projects/{id}/with-taskItems
     [HttpGet("{id:int:min(1)}/with-taskItems")]
-    public async Task<ActionResult<ApiResponse<ProjectWithTasksResponse>>> GetProjectWithTaskItems([FromRoute] int id)
+    public async Task<ActionResult<ProjectWithTasksResponse>> GetProjectWithTaskItems([FromRoute] int id)
     {
         var project = await _projectService.GetProjectWithTaskItemsAsync(id);
 
         if (project == null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectWithTasksResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = new ProjectWithTasksResponse
@@ -124,14 +113,12 @@ public class ProjectsController : ControllerBase
             }).ToList()
         };
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project with task items retrieved successfully.");
-
-        return Ok(apiResponse);
+        return Ok(response);
     }
 
     // PUT: api/projects/{id}
     [HttpPut("{id:int}")]
-    public async Task<ActionResult<ApiResponse<ProjectResponse>>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
+    public async Task<ActionResult<ProjectResponse>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
     {
         var projectToUpdate = new Project
         {
@@ -144,33 +131,25 @@ public class ProjectsController : ControllerBase
 
         if (updatedProject is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(updatedProject);
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(response, "Project updated successfully.");
-
-        return Ok(apiResponse);
+        return Ok(response);
     }
 
     // DELETE: api/projects/{id}
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult<ApiResponse<bool>>> Delete([FromRoute] int id)
+    public async Task<IActionResult> Delete([FromRoute] int id)
     {
         bool isDeleted = await _projectService.DeleteAsync(id);
 
         if (!isDeleted)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<bool>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "Project deleted successfully.");
-
-        return Ok(apiResponse);
+        return NoContent();
     }
 }
