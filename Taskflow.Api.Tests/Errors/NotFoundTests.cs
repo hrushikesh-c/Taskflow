@@ -12,15 +12,15 @@ public class NotFoundTests : IntegrationTestBase
     private const string ValidBody =
         """{"name":"x","title":"Some task","description":"Some description","status":"Completed"}""";
 
-    [TestCase("GET", "/api/Projects/999", "Project not found.")]
-    [TestCase("GET", "/api/Projects/999/with-taskItems", "Project not found.")]
-    [TestCase("PUT", "/api/Projects/999", "Project not found.")]
-    [TestCase("DELETE", "/api/Projects/999", "Project not found.")]
-    [TestCase("GET", "/api/Projects/999/TaskItems", "Project not found.")]
-    [TestCase("POST", "/api/Projects/999/TaskItems", "Project not found.")]
-    [TestCase("GET", "/api/Projects/999/TaskItems/999", "TaskItem not found.")]
-    [TestCase("PUT", "/api/Projects/999/TaskItems/999", "TaskItem not found.")]
-    [TestCase("DELETE", "/api/Projects/999/TaskItems/999", "TaskItem not found.")]
+    [TestCase("GET", "/api/v1/projects/999", "Project not found.")]
+    [TestCase("GET", "/api/v1/projects/999/with-taskItems", "Project not found.")]
+    [TestCase("PUT", "/api/v1/projects/999", "Project not found.")]
+    [TestCase("DELETE", "/api/v1/projects/999", "Project not found.")]
+    [TestCase("GET", "/api/v1/projects/999/tasks", "Project not found.")]
+    [TestCase("POST", "/api/v1/projects/999/tasks", "Project not found.")]
+    [TestCase("GET", "/api/v1/projects/999/tasks/999", "Task not found.")]
+    [TestCase("PUT", "/api/v1/projects/999/tasks/999", "Task not found.")]
+    [TestCase("DELETE", "/api/v1/projects/999/tasks/999", "Task not found.")]
     public async Task MissingResource_ReturnsProblemDetailsWithDetail(string method, string url, string expectedDetail)
     {
         HttpResponseMessage response = await SendAsync(method, url);
@@ -30,8 +30,8 @@ public class NotFoundTests : IntegrationTestBase
     }
 
     [TestCase("GET", "/api/nope", HttpStatusCode.NotFound)]
-    [TestCase("GET", "/api/Projects/0", HttpStatusCode.NotFound)]
-    [TestCase("PATCH", "/api/Projects/1", HttpStatusCode.MethodNotAllowed)]
+    [TestCase("GET", "/api/v1/projects/0", HttpStatusCode.NotFound)]
+    [TestCase("PATCH", "/api/v1/projects/1", HttpStatusCode.MethodNotAllowed)]
     public async Task RequestWithoutEndpoint_ReturnsProblemDetails(string method, string url, HttpStatusCode expectedStatus)
     {
         HttpResponseMessage response = await SendAsync(method, url);

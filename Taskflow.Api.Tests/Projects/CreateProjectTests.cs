@@ -8,7 +8,7 @@ namespace Taskflow.Api.Tests.Projects;
 
 public class CreateProjectTests : IntegrationTestBase
 {
-    private const string Url = "/api/projects";
+    private const string Url = "/api/v1/projects";
 
     [Test]
     public async Task Create_WithValidRequest_ReturnsCreatedProject()
@@ -30,7 +30,7 @@ public class CreateProjectTests : IntegrationTestBase
             Assert.That(created.Name, Is.EqualTo(request.Name));
             Assert.That(created.Description, Is.EqualTo(request.Description));
             Assert.That(created.Status, Is.EqualTo(request.Status));
-            Assert.That(response.Headers.Location, Is.Not.Null);
+            Assert.That(response.Headers.Location?.AbsolutePath, Is.EqualTo($"/api/v1/projects/{created.Id}"));
         }
     }
 

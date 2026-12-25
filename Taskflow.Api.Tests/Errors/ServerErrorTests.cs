@@ -15,7 +15,7 @@ public class ServerErrorTests : IntegrationTestBase
 
         using HttpClient client = brokenApi.CreateClient();
 
-        HttpResponseMessage response = await client.GetAsync("/api/Projects");
+        HttpResponseMessage response = await client.GetAsync("/api/v1/projects");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.InternalServerError));
         string correlationId = response.Headers.GetValues("X-Correlation-ID").Single();

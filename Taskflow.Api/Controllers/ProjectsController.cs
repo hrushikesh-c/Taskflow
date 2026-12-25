@@ -8,7 +8,7 @@ using Taskflow.Api.Services.Interfaces;
 namespace Taskflow.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/v1/projects")]
 public class ProjectsController : ControllerBase
 {
     private readonly IProjectService _projectService;
@@ -30,7 +30,6 @@ public class ProjectsController : ControllerBase
         };
     }
 
-    // POST: api/projects
     [HttpPost]
     public async Task<ActionResult<ProjectResponse>> Create([FromBody] CreateProjectRequest request)
     {
@@ -51,7 +50,6 @@ public class ProjectsController : ControllerBase
             response);
     }
 
-    // GET: api/projects
     [HttpGet]
     public async Task<ActionResult<PagedResponse<ProjectResponse>>> GetAll([FromQuery] ProjectQueryParameters query)
     {
@@ -69,7 +67,6 @@ public class ProjectsController : ControllerBase
         return Ok(pagedResponse);
     }
 
-    // GET: api/projects/{id}
     [HttpGet("{id:int:min(1)}")]
     public async Task<ActionResult<ProjectResponse>> GetById([FromRoute] int id)
     {
@@ -85,7 +82,6 @@ public class ProjectsController : ControllerBase
         return Ok(response);
     }
 
-    // GET: api/projects/{id}/with-taskItems
     [HttpGet("{id:int:min(1)}/with-taskItems")]
     public async Task<ActionResult<ProjectWithTasksResponse>> GetProjectWithTaskItems([FromRoute] int id)
     {
@@ -116,7 +112,6 @@ public class ProjectsController : ControllerBase
         return Ok(response);
     }
 
-    // PUT: api/projects/{id}
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ProjectResponse>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
     {
@@ -139,7 +134,6 @@ public class ProjectsController : ControllerBase
         return Ok(response);
     }
 
-    // DELETE: api/projects/{id}
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete([FromRoute] int id)
     {
