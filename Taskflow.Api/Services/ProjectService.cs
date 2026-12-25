@@ -36,21 +36,20 @@ public class ProjectService : IProjectService
             projects = projects.Where(project => project.Status == status);
         }
 
-        projects = query.SortBy?.ToLowerInvariant() switch
-        {
-            "name" => string.Equals(
-                query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
-                    ? projects.OrderByDescending(p => p.Name).ThenBy(p => p.Id)
-                    : projects.OrderBy(p => p.Name).ThenBy(p => p.Id),
-            "status" => string.Equals(
-                query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
-                    ? projects.OrderByDescending(p => p.Status).ThenBy(p => p.Id)
-                    : projects.OrderBy(p => p.Status).ThenBy(p => p.Id),
-            "createdatutc" => string.Equals(
-                query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
-                    ? projects.OrderByDescending(p => p.CreatedAtUtc).ThenBy(p => p.Id)
-                    : projects.OrderBy(p => p.CreatedAtUtc).ThenBy(p => p.Id),
+        bool descending = query.SortOrder == SortOrder.Desc;
 
+        // Ties are broken by ID, so a project can't appear on two pages or on none
+        projects = query.SortBy switch
+        {
+            ProjectSortBy.Name => descending
+                ? projects.OrderByDescending(p => p.Name).ThenBy(p => p.Id)
+                : projects.OrderBy(p => p.Name).ThenBy(p => p.Id),
+            ProjectSortBy.Status => descending
+                ? projects.OrderByDescending(p => p.Status).ThenBy(p => p.Id)
+                : projects.OrderBy(p => p.Status).ThenBy(p => p.Id),
+            ProjectSortBy.CreatedAtUtc => descending
+                ? projects.OrderByDescending(p => p.CreatedAtUtc).ThenBy(p => p.Id)
+                : projects.OrderBy(p => p.CreatedAtUtc).ThenBy(p => p.Id),
             _ => projects.OrderBy(p => p.Id)
         };
 
