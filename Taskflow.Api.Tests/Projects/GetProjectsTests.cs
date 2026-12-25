@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
 using Taskflow.Api.Models;
@@ -15,12 +14,13 @@ public class GetProjectsTests : IntegrationTestBase
         HttpResponseMessage response = await Client.GetAsync("/api/projects");
         Assert.That(response.StatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
 
-        ApiResponse<PagedResponse<ProjectResponse>>? body = await response.Content.ReadFromJsonAsync<ApiResponse<PagedResponse<ProjectResponse>>>();
+        PagedResponse<ProjectResponse> page = await response.ReadDataAsync<PagedResponse<ProjectResponse>>();
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(body!.Success, Is.True);
-            Assert.That(body.Data!.Items, Is.Empty);
-            Assert.That(body.Data!.TotalRecords, Is.EqualTo(0));
+            Assert.That(page.Items, Is.Empty);
+            Assert.That(page.TotalRecords, Is.EqualTo(0));
+            // Not a default value, so this fails if the body has a different shape
+            Assert.That(page.PageNumber, Is.EqualTo(1));
         }
     }
 

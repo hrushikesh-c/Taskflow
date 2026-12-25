@@ -123,7 +123,7 @@ public class TaskItemsController : ControllerBase
 
     // DELETE: api/projects/{projectId}/taskItems/{taskItemId}
     [HttpDelete("{taskItemId:int:min(1)}")]
-    public async Task<ActionResult<ApiResponse<bool>>> Delete([FromRoute] int projectId, [FromRoute] int taskItemId)
+    public async Task<IActionResult> Delete([FromRoute] int projectId, [FromRoute] int taskItemId)
     {
         bool isDeleted = await _taskItemService.DeleteAsync(projectId, taskItemId);
 
@@ -132,8 +132,6 @@ public class TaskItemsController : ControllerBase
             return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "TaskItem deleted successfully.");
-
-        return Ok(apiResponse);
+        return NoContent();
     }
 }

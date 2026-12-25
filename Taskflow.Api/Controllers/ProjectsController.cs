@@ -152,7 +152,7 @@ public class ProjectsController : ControllerBase
 
     // DELETE: api/projects/{id}
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult<ApiResponse<bool>>> Delete([FromRoute] int id)
+    public async Task<IActionResult> Delete([FromRoute] int id)
     {
         bool isDeleted = await _projectService.DeleteAsync(id);
 
@@ -161,8 +161,6 @@ public class ProjectsController : ControllerBase
             return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
-        var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "Project deleted successfully.");
-
-        return Ok(apiResponse);
+        return NoContent();
     }
 }
