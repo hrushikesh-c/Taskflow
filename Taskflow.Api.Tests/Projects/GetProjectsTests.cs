@@ -11,7 +11,7 @@ public class GetProjectsTests : IntegrationTestBase
     [Test]
     public async Task GetAll_WhenNoProjects_ReturnsEmptyPage()
     {
-        HttpResponseMessage response = await Client.GetAsync("/api/projects");
+        HttpResponseMessage response = await Client.GetAsync("/api/v1/projects");
         Assert.That(response.StatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
 
         PagedResponse<ProjectResponse> page = await response.ReadDataAsync<PagedResponse<ProjectResponse>>();
@@ -30,7 +30,7 @@ public class GetProjectsTests : IntegrationTestBase
         await Client.CreateProjectAsync("Active one", ProjectStatus.Active);
         ProjectResponse completed = await Client.CreateProjectAsync("Done one", ProjectStatus.Completed);
 
-        HttpResponseMessage response = await Client.GetAsync("/api/projects?status=completed");
+        HttpResponseMessage response = await Client.GetAsync("/api/v1/projects?status=completed");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         PagedResponse<ProjectResponse> page = await response.ReadDataAsync<PagedResponse<ProjectResponse>>();
@@ -44,7 +44,7 @@ public class GetProjectsTests : IntegrationTestBase
     [Test]
     public async Task GetAll_WithUnknownStatus_ReturnsBadRequest()
     {
-        HttpResponseMessage response = await Client.GetAsync("/api/projects?status=Foo");
+        HttpResponseMessage response = await Client.GetAsync("/api/v1/projects?status=Foo");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
     }

@@ -20,7 +20,7 @@
 
 ### [201] Create the main project
 # @name createProject
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -31,7 +31,7 @@ Content-Type: application/json
 
 ### [201] Create a second project
 # @name createOtherProject
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -42,7 +42,7 @@ Content-Type: application/json
 
 ### [201] Create a task in the main project
 # @name createTask
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -54,12 +54,12 @@ Content-Type: application/json
 
 ###
 # ==========================================================
-# POST /api/projects
+# POST /api/v1/projects
 # ==========================================================
 
 ### [201] Create project - only the name, status defaults to Planning
 # @name createMinimal
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -68,7 +68,7 @@ Content-Type: application/json
 
 ### [201] Create project - status is case-insensitive
 # @name createLowercase
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -79,7 +79,7 @@ Content-Type: application/json
 
 ### [201] Create project - id and createdAtUtc from the client are ignored
 # @name createOverposted
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -91,7 +91,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - missing name
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -100,7 +100,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - null name
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -110,7 +110,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - empty name
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -120,7 +120,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - whitespace name
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -130,7 +130,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - name over 100 characters
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -140,7 +140,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - description over 1000 characters
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -150,7 +150,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - unknown status
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -160,7 +160,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - numeric status
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -170,7 +170,7 @@ Content-Type: application/json
 }
 
 ### [400] Create project - null status
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 {
@@ -180,106 +180,106 @@ Content-Type: application/json
 }
 
 ### [400] Create project - malformed JSON
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: application/json
 
 { "name": 
 
 ### [415] Create project - body is not JSON
-POST {{baseUrl}}/api/projects
+POST {{baseUrl}}/api/v1/projects
 Content-Type: text/plain
 
 name=Project
 
 ###
 # ==========================================================
-# GET /api/projects
+# GET /api/v1/projects
 # ==========================================================
 
 ### [200] List projects - defaults: page 1, 10 per page, ordered by ID
-GET {{baseUrl}}/api/projects
+GET {{baseUrl}}/api/v1/projects
 
 ### [200] List projects - status=Planning
-GET {{baseUrl}}/api/projects?status=Planning
+GET {{baseUrl}}/api/v1/projects?status=Planning
 
 ### [200] List projects - status=active (lowercase)
-GET {{baseUrl}}/api/projects?status=active
+GET {{baseUrl}}/api/v1/projects?status=active
 
 ### [200] List projects - a status no project here has returns an empty page
-GET {{baseUrl}}/api/projects?status=Archived
+GET {{baseUrl}}/api/v1/projects?status=Archived
 
 ### [200] List projects - sort by name asc
-GET {{baseUrl}}/api/projects?sortBy=name&sortOrder=asc
+GET {{baseUrl}}/api/v1/projects?sortBy=name&sortOrder=asc
 
 ### [200] List projects - sort by name desc
-GET {{baseUrl}}/api/projects?sortBy=name&sortOrder=desc
+GET {{baseUrl}}/api/v1/projects?sortBy=name&sortOrder=desc
 
 ### [200] List projects - sort by status asc
-GET {{baseUrl}}/api/projects?sortBy=status&sortOrder=asc
+GET {{baseUrl}}/api/v1/projects?sortBy=status&sortOrder=asc
 
 ### [200] List projects - sort by status desc
-GET {{baseUrl}}/api/projects?sortBy=status&sortOrder=desc
+GET {{baseUrl}}/api/v1/projects?sortBy=status&sortOrder=desc
 
 ### [200] List projects - sort by createdAtUtc asc
-GET {{baseUrl}}/api/projects?sortBy=createdAtUtc&sortOrder=asc
+GET {{baseUrl}}/api/v1/projects?sortBy=createdAtUtc&sortOrder=asc
 
 ### [200] List projects - sort by createdAtUtc desc
-GET {{baseUrl}}/api/projects?sortBy=createdAtUtc&sortOrder=desc
+GET {{baseUrl}}/api/v1/projects?sortBy=createdAtUtc&sortOrder=desc
 
 ### [200] List projects - unknown sortBy falls back to ID order
-GET {{baseUrl}}/api/projects?sortBy=foo
+GET {{baseUrl}}/api/v1/projects?sortBy=foo
 
 ### [200] List projects - first page of 2
-GET {{baseUrl}}/api/projects?pageNumber=1&pageSize=2
+GET {{baseUrl}}/api/v1/projects?pageNumber=1&pageSize=2
 
 ### [200] List projects - second page of 2
-GET {{baseUrl}}/api/projects?pageNumber=2&pageSize=2
+GET {{baseUrl}}/api/v1/projects?pageNumber=2&pageSize=2
 
 ### [200] List projects - filter, sort and page together
-GET {{baseUrl}}/api/projects?status=Active&sortBy=name&sortOrder=asc&pageNumber=1&pageSize=5
+GET {{baseUrl}}/api/v1/projects?status=Active&sortBy=name&sortOrder=asc&pageNumber=1&pageSize=5
 
 ### [200] List projects - page past the end returns no items
-GET {{baseUrl}}/api/projects?pageNumber=1000&pageSize=10
+GET {{baseUrl}}/api/v1/projects?pageNumber=1000&pageSize=10
 
 ### [400] List projects - unknown status
-GET {{baseUrl}}/api/projects?status=Foo
+GET {{baseUrl}}/api/v1/projects?status=Foo
 
 ### [400] List projects - pageNumber below 1
-GET {{baseUrl}}/api/projects?pageNumber=0
+GET {{baseUrl}}/api/v1/projects?pageNumber=0
 
 ### [400] List projects - pageSize below 1
-GET {{baseUrl}}/api/projects?pageSize=0
+GET {{baseUrl}}/api/v1/projects?pageSize=0
 
 ### [400] List projects - pageSize over 100
-GET {{baseUrl}}/api/projects?pageSize=101
+GET {{baseUrl}}/api/v1/projects?pageSize=101
 
 ### [400] List projects - pageNumber is not a number
-GET {{baseUrl}}/api/projects?pageNumber=abc
+GET {{baseUrl}}/api/v1/projects?pageNumber=abc
 
 ###
 # ==========================================================
-# GET /api/projects/{id}
+# GET /api/v1/projects/{id}
 # ==========================================================
 
 ### [200] Get project
-GET {{baseUrl}}/api/projects/{{projectId}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}
 
 ### [404] Get project - does not exist
-GET {{baseUrl}}/api/projects/999999
+GET {{baseUrl}}/api/v1/projects/999999
 
 ### [404] Get project - ID below 1 matches no route, so there is no "detail"
-GET {{baseUrl}}/api/projects/0
+GET {{baseUrl}}/api/v1/projects/0
 
 ### [404] Get project - ID is not a number
-GET {{baseUrl}}/api/projects/abc
+GET {{baseUrl}}/api/v1/projects/abc
 
 ###
 # ==========================================================
-# PUT /api/projects/{id}
+# PUT /api/v1/projects/{id}
 # ==========================================================
 
 ### [200] Update project
-PUT {{baseUrl}}/api/projects/{{projectId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}
 Content-Type: application/json
 
 {
@@ -289,10 +289,10 @@ Content-Type: application/json
 }
 
 ### [200] Get project - shows the update was saved
-GET {{baseUrl}}/api/projects/{{projectId}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}
 
 ### [400] Update project - missing name
-PUT {{baseUrl}}/api/projects/{{projectId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}
 Content-Type: application/json
 
 {
@@ -301,7 +301,7 @@ Content-Type: application/json
 }
 
 ### [400] Update project - missing status
-PUT {{baseUrl}}/api/projects/{{projectId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}
 Content-Type: application/json
 
 {
@@ -310,7 +310,7 @@ Content-Type: application/json
 }
 
 ### [400] Update project - unknown status
-PUT {{baseUrl}}/api/projects/{{projectId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}
 Content-Type: application/json
 
 {
@@ -320,7 +320,7 @@ Content-Type: application/json
 }
 
 ### [400] Update project - name over 100 characters
-PUT {{baseUrl}}/api/projects/{{projectId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}
 Content-Type: application/json
 
 {
@@ -330,7 +330,7 @@ Content-Type: application/json
 }
 
 ### [400] Update project - description over 1000 characters
-PUT {{baseUrl}}/api/projects/{{projectId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}
 Content-Type: application/json
 
 {
@@ -340,7 +340,7 @@ Content-Type: application/json
 }
 
 ### [404] Update project - does not exist
-PUT {{baseUrl}}/api/projects/999999
+PUT {{baseUrl}}/api/v1/projects/999999
 Content-Type: application/json
 
 {
@@ -351,11 +351,11 @@ Content-Type: application/json
 
 ###
 # ==========================================================
-# POST /api/projects/{projectId}/taskItems
+# POST /api/v1/projects/{projectId}/tasks
 # ==========================================================
 
 ### [201] Create task - no status or due date, status defaults to Pending
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -364,7 +364,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - missing title
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -374,7 +374,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - title under 3 characters
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -385,7 +385,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - title over 150 characters
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -396,7 +396,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - missing description
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -406,7 +406,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - description under 5 characters
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -417,7 +417,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - description over 1000 characters
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -428,7 +428,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - unknown status
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -439,7 +439,7 @@ Content-Type: application/json
 }
 
 ### [400] Create task - due date is not a date
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -450,7 +450,7 @@ Content-Type: application/json
 }
 
 ### [404] Create task - project does not exist
-POST {{baseUrl}}/api/projects/999999/taskItems
+POST {{baseUrl}}/api/v1/projects/999999/tasks
 Content-Type: application/json
 
 {
@@ -462,39 +462,39 @@ Content-Type: application/json
 
 ###
 # ==========================================================
-# GET /api/projects/{projectId}/taskItems
+# GET /api/v1/projects/{projectId}/tasks
 # ==========================================================
 
 ### [200] List tasks
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 
 ### [200] List tasks - project without tasks returns an empty list
-GET {{baseUrl}}/api/projects/{{otherProjectId}}/taskItems
+GET {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks
 
 ### [404] List tasks - project does not exist
-GET {{baseUrl}}/api/projects/999999/taskItems
+GET {{baseUrl}}/api/v1/projects/999999/tasks
 
 ###
 # ==========================================================
-# GET /api/projects/{projectId}/taskItems/{taskItemId}
+# GET /api/v1/projects/{projectId}/tasks/{taskItemId}
 # ==========================================================
 
 ### [200] Get task
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 
 ### [404] Get task - does not exist
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/999999
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/999999
 
 ### [404] Get task - belongs to another project
-GET {{baseUrl}}/api/projects/{{otherProjectId}}/taskItems/{{taskId}}
+GET {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks/{{taskId}}
 
 ###
 # ==========================================================
-# PUT /api/projects/{projectId}/taskItems/{taskItemId}
+# PUT /api/v1/projects/{projectId}/tasks/{taskItemId}
 # ==========================================================
 
 ### [200] Update task
-PUT {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 Content-Type: application/json
 
 {
@@ -505,10 +505,10 @@ Content-Type: application/json
 }
 
 ### [200] Get task - shows the update was saved
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 
 ### [400] Update task - missing title
-PUT {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 Content-Type: application/json
 
 {
@@ -518,7 +518,7 @@ Content-Type: application/json
 }
 
 ### [400] Update task - missing description
-PUT {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 Content-Type: application/json
 
 {
@@ -528,7 +528,7 @@ Content-Type: application/json
 }
 
 ### [400] Update task - missing status
-PUT {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 Content-Type: application/json
 
 {
@@ -538,7 +538,7 @@ Content-Type: application/json
 }
 
 ### [400] Update task - unknown status
-PUT {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 Content-Type: application/json
 
 {
@@ -549,7 +549,7 @@ Content-Type: application/json
 }
 
 ### [404] Update task - does not exist
-PUT {{baseUrl}}/api/projects/{{projectId}}/taskItems/999999
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/999999
 Content-Type: application/json
 
 {
@@ -560,7 +560,7 @@ Content-Type: application/json
 }
 
 ### [404] Update task - belongs to another project
-PUT {{baseUrl}}/api/projects/{{otherProjectId}}/taskItems/{{taskId}}
+PUT {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks/{{taskId}}
 Content-Type: application/json
 
 {
@@ -572,29 +572,15 @@ Content-Type: application/json
 
 ###
 # ==========================================================
-# GET /api/projects/{id}/with-taskItems
-# ==========================================================
-
-### [200] Get project with its tasks
-GET {{baseUrl}}/api/projects/{{projectId}}/with-taskItems
-
-### [200] Get project with its tasks - no tasks returns an empty list
-GET {{baseUrl}}/api/projects/{{otherProjectId}}/with-taskItems
-
-### [404] Get project with its tasks - project does not exist
-GET {{baseUrl}}/api/projects/999999/with-taskItems
-
-###
-# ==========================================================
 # X-Correlation-ID header
 # ==========================================================
 
 ### [200] A valid GUID is returned in the response header, without hyphens
-GET {{baseUrl}}/api/projects
+GET {{baseUrl}}/api/v1/projects
 X-Correlation-ID: 11111111-1111-1111-1111-111111111111
 
 ### [200] An invalid value is replaced with a new ID
-GET {{baseUrl}}/api/projects
+GET {{baseUrl}}/api/v1/projects
 X-Correlation-ID: not-a-guid
 
 ###
@@ -605,7 +591,7 @@ X-Correlation-ID: not-a-guid
 # ==========================================================
 
 ### [500] Due date without Z - should not be a 500
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -616,7 +602,7 @@ Content-Type: application/json
 }
 
 ### [500] Due date with an offset - should not be a 500
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -627,13 +613,13 @@ Content-Type: application/json
 }
 
 ### [500] Huge page number - should not be a 500
-GET {{baseUrl}}/api/projects?pageNumber=2147483647&pageSize=100
+GET {{baseUrl}}/api/v1/projects?pageNumber=2147483647&pageSize=100
 
 ### [200] Numeric status in the query string - accepted here, but rejected in a request body
-GET {{baseUrl}}/api/projects?status=1
+GET {{baseUrl}}/api/v1/projects?status=1
 
-### [404] Update project 0 - has a "detail", but GET /api/projects/0 has none
-PUT {{baseUrl}}/api/projects/0
+### [404] Update project 0 - has a "detail", but GET /api/v1/projects/0 has none
+PUT {{baseUrl}}/api/v1/projects/0
 Content-Type: application/json
 
 {
@@ -644,29 +630,29 @@ Content-Type: application/json
 
 ###
 # ==========================================================
-# DELETE /api/projects/{projectId}/taskItems/{taskItemId}
+# DELETE /api/v1/projects/{projectId}/tasks/{taskItemId}
 # ==========================================================
 
 ### [404] Delete task - belongs to another project
-DELETE {{baseUrl}}/api/projects/{{otherProjectId}}/taskItems/{{taskId}}
+DELETE {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks/{{taskId}}
 
 ### [204] Delete task
-DELETE {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+DELETE {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 
 ### [404] Get task - it is gone
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 
 ### [404] Delete task - already deleted
-DELETE {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{taskId}}
+DELETE {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 
 ###
 # ==========================================================
-# DELETE /api/projects/{id}
+# DELETE /api/v1/projects/{id}
 # ==========================================================
 
 ### [201] Create a task to delete along with its project
 # @name createCascadeTask
-POST {{baseUrl}}/api/projects/{{projectId}}/taskItems
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
 
 {
@@ -677,16 +663,16 @@ Content-Type: application/json
 }
 
 ### [204] Delete project - also deletes its tasks
-DELETE {{baseUrl}}/api/projects/{{projectId}}
+DELETE {{baseUrl}}/api/v1/projects/{{projectId}}
 
 ### [404] Get project - it is gone
-GET {{baseUrl}}/api/projects/{{projectId}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}
 
 ### [404] Get its task - deleted with the project
-GET {{baseUrl}}/api/projects/{{projectId}}/taskItems/{{createCascadeTask.response.body.$.id}}
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{createCascadeTask.response.body.$.id}}
 
 ### [404] Delete project - already deleted
-DELETE {{baseUrl}}/api/projects/{{projectId}}
+DELETE {{baseUrl}}/api/v1/projects/{{projectId}}
 
 ###
 # ==========================================================
@@ -694,13 +680,13 @@ DELETE {{baseUrl}}/api/projects/{{projectId}}
 # ==========================================================
 
 ### [204] Delete the second project
-DELETE {{baseUrl}}/api/projects/{{createOtherProject.response.body.$.id}}
+DELETE {{baseUrl}}/api/v1/projects/{{createOtherProject.response.body.$.id}}
 
 ### [204] Delete the name-only project
-DELETE {{baseUrl}}/api/projects/{{createMinimal.response.body.$.id}}
+DELETE {{baseUrl}}/api/v1/projects/{{createMinimal.response.body.$.id}}
 
 ### [204] Delete the lowercase-status project
-DELETE {{baseUrl}}/api/projects/{{createLowercase.response.body.$.id}}
+DELETE {{baseUrl}}/api/v1/projects/{{createLowercase.response.body.$.id}}
 
 ### [204] Delete the overposting project
-DELETE {{baseUrl}}/api/projects/{{createOverposted.response.body.$.id}}
+DELETE {{baseUrl}}/api/v1/projects/{{createOverposted.response.body.$.id}}

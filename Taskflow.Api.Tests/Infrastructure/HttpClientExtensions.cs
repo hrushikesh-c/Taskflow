@@ -14,7 +14,7 @@ public static class HttpClientExtensions
     {
         CreateProjectRequest request = new() { Name = name, Status = status };
 
-        HttpResponseMessage response = await client.PostAsJsonAsync("/api/Projects", request);
+        HttpResponseMessage response = await client.PostAsJsonAsync("/api/v1/projects", request);
         Assert.That(response.StatusCode, Is.EqualTo(System.Net.HttpStatusCode.Created), "Arrange: Creating the project failed.");
 
         return await response.ReadDataAsync<ProjectResponse>();

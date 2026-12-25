@@ -12,8 +12,6 @@ public interface IProjectService
 
     public Task<Project?> GetByIdAsync(int id);
 
-    public Task<Project?> GetProjectWithTaskItemsAsync(int id);
-
     public Task<Project?> UpdateAsync(int id, Project updatedProject);
 
     public Task<bool> DeleteAsync(int id);

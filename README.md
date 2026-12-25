@@ -46,16 +46,15 @@ Taskflow.Api/
 
 ### Projects
 
-| Method | Endpoint                            | Description                        |
-| ------ | ----------------------------------- | ---------------------------------- |
-| GET    | `/api/projects`                     | List projects (filter, sort, page) |
-| GET    | `/api/projects/{id}`                | Get a project                      |
-| GET    | `/api/projects/{id}/with-taskItems` | Get a project with its tasks       |
-| POST   | `/api/projects`                     | Create a project                   |
-| PUT    | `/api/projects/{id}`                | Update a project                   |
-| DELETE | `/api/projects/{id}`                | Delete a project and its tasks     |
+| Method | Endpoint                | Description                        |
+| ------ | ----------------------- | ---------------------------------- |
+| GET    | `/api/v1/projects`      | List projects (filter, sort, page) |
+| GET    | `/api/v1/projects/{id}` | Get a project                      |
+| POST   | `/api/v1/projects`      | Create a project                   |
+| PUT    | `/api/v1/projects/{id}` | Update a project                   |
+| DELETE | `/api/v1/projects/{id}` | Delete a project and its tasks     |
 
-**Query parameters for `GET /api/projects`:**
+**Query parameters for `GET /api/v1/projects`:**
 
 | Parameter    | Example                          | Notes                   |
 | ------------ | -------------------------------- | ----------------------- |
@@ -67,17 +66,17 @@ Taskflow.Api/
 
 ### Tasks
 
-| Method | Endpoint                                           | Description            |
-| ------ | -------------------------------------------------- | ---------------------- |
-| GET    | `/api/projects/{projectId}/taskitems`              | List a project's tasks |
-| GET    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Get a task             |
-| POST   | `/api/projects/{projectId}/taskitems`              | Create a task          |
-| PUT    | `/api/projects/{projectId}/taskitems/{taskItemId}` | Update a task          |
-| DELETE | `/api/projects/{projectId}/taskitems/{taskItemId}` | Delete a task          |
+| Method | Endpoint                                          | Description            |
+| ------ | ------------------------------------------------- | ---------------------- |
+| GET    | `/api/v1/projects/{projectId}/tasks`              | List a project's tasks |
+| GET    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Get a task             |
+| POST   | `/api/v1/projects/{projectId}/tasks`              | Create a task          |
+| PUT    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Update a task          |
+| DELETE | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Delete a task          |
 
 ### Example responses
 
-`GET /api/projects` returns `200 OK`:
+`GET /api/v1/projects` returns `200 OK`:
 
 ```json
 {
@@ -99,7 +98,7 @@ Taskflow.Api/
 }
 ```
 
-`GET /api/projects/999` returns `404 Not Found`:
+`GET /api/v1/projects/999` returns `404 Not Found`:
 
 ```json
 {

@@ -10,7 +10,7 @@ public class DeleteProjectTests : IntegrationTestBase
     public async Task Delete_ExistingProject_ReturnsNoContentAndRemovesIt()
     {
         ProjectResponse project = await Client.CreateProjectAsync();
-        string url = $"/api/Projects/{project.Id}";
+        string url = $"/api/v1/projects/{project.Id}";
 
         HttpResponseMessage response = await Client.DeleteAsync(url);
 

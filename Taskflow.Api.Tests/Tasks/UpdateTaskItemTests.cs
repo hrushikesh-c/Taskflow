@@ -14,7 +14,7 @@ public class UpdateTaskItemTests : IntegrationTestBase
     public async Task Update_WithoutStatus_ReturnsBadRequest()
     {
         ProjectResponse project = await Client.CreateProjectAsync();
-        string url = $"/api/projects/{project.Id}/taskItems";
+        string url = $"/api/v1/projects/{project.Id}/tasks";
 
         CreateTaskItemRequest request = new() { Title = "Task", Description = "A test task.", Status = TaskItemStatus.InProgress };
         HttpResponseMessage createResponse = await Client.PostAsJsonAsync(url, request);

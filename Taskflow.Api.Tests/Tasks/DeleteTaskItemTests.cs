@@ -12,7 +12,7 @@ public class DeleteTaskItemTests : IntegrationTestBase
     public async Task Delete_ExistingTaskItem_ReturnsNoContentAndRemovesIt()
     {
         ProjectResponse project = await Client.CreateProjectAsync();
-        string tasksUrl = $"/api/Projects/{project.Id}/TaskItems";
+        string tasksUrl = $"/api/v1/projects/{project.Id}/tasks";
 
         CreateTaskItemRequest request = new() { Title = "Task", Description = "A test task." };
         HttpResponseMessage createResponse = await Client.PostAsJsonAsync(tasksUrl, request);

@@ -6,7 +6,7 @@ using Taskflow.Api.Services.Interfaces;
 namespace Taskflow.Api.Controllers;
 
 [ApiController]
-[Route("api/projects/{projectId:int:min(1)}/[controller]")]
+[Route("api/v1/projects/{projectId:int:min(1)}/tasks")]
 public class TaskItemsController : ControllerBase
 {
     private readonly ITaskItemService _taskItemService;
@@ -28,7 +28,6 @@ public class TaskItemsController : ControllerBase
         };
     }
 
-    // POST: api/projects/{projectId}/taskItems
     [HttpPost]
     public async Task<ActionResult<TaskItemResponse>> Create([FromRoute] int projectId, [FromBody] CreateTaskItemRequest request)
     {
@@ -55,7 +54,6 @@ public class TaskItemsController : ControllerBase
             response);
     }
 
-    // GET: api/projects/{projectID}/taskItems
     [HttpGet]
     public async Task<ActionResult<List<TaskItemResponse>>> GetAll([FromRoute] int projectId)
     {
@@ -71,7 +69,6 @@ public class TaskItemsController : ControllerBase
         return Ok(response);
     }
 
-    // GET: api/projects/{projectId}/taskItems/{taskItemId}
     [HttpGet("{taskItemId:int:min(1)}")]
     public async Task<ActionResult<TaskItemResponse>> GetById([FromRoute] int projectId, [FromRoute] int taskItemId)
     {
@@ -79,7 +76,7 @@ public class TaskItemsController : ControllerBase
 
         if (taskItem is null)
         {
-            return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
+            return Problem(detail: "Task not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(taskItem);
@@ -87,7 +84,6 @@ public class TaskItemsController : ControllerBase
         return Ok(response);
     }
 
-    // PUT: api/projects/{projectId}/taskItems/{taskItemId}
     [HttpPut("{taskItemId:int:min(1)}")]
     public async Task<ActionResult<TaskItemResponse>> Update([FromRoute] int projectId, [FromRoute] int taskItemId, [FromBody] UpdateTaskItemRequest request)
     {
@@ -103,7 +99,7 @@ public class TaskItemsController : ControllerBase
 
         if (taskItem is null)
         {
-            return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
+            return Problem(detail: "Task not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(taskItem);
@@ -111,7 +107,6 @@ public class TaskItemsController : ControllerBase
         return Ok(response);
     }
 
-    // DELETE: api/projects/{projectId}/taskItems/{taskItemId}
     [HttpDelete("{taskItemId:int:min(1)}")]
     public async Task<IActionResult> Delete([FromRoute] int projectId, [FromRoute] int taskItemId)
     {
@@ -119,7 +114,7 @@ public class TaskItemsController : ControllerBase
 
         if (!isDeleted)
         {
-            return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
+            return Problem(detail: "Task not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         return NoContent();

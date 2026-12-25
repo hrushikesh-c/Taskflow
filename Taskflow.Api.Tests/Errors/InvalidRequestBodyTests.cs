@@ -14,7 +14,7 @@ public class InvalidRequestBodyTests : IntegrationTestBase
     [TestCase("""{"name":"x","description":null}""", "Description")]
     public async Task Create_WithInvalidBody_ReturnsOnlyTheRealErrorWithoutTypeNames(string json, string expectedKey)
     {
-        HttpResponseMessage response = await Client.PostRawJsonAsync("/api/Projects", json);
+        HttpResponseMessage response = await Client.PostRawJsonAsync("/api/v1/projects", json);
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         string body = await response.Content.ReadAsStringAsync();

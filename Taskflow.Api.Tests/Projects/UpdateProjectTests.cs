@@ -14,14 +14,14 @@ public class UpdateProjectTests : IntegrationTestBase
         ProjectResponse project = await Client.CreateProjectAsync(status: ProjectStatus.Active);
         UpdateProjectRequest request = new() { Name = project.Name, Status = ProjectStatus.Completed };
 
-        HttpResponseMessage response = await Client.PutAsJsonAsync($"/api/projects/{project.Id}", request);
+        HttpResponseMessage response = await Client.PutAsJsonAsync($"/api/v1/projects/{project.Id}", request);
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         ProjectResponse updated = await response.ReadDataAsync<ProjectResponse>();
         Assert.That(updated.Status, Is.EqualTo(ProjectStatus.Completed));
 
         // Read it back: the PUT response alone doesn't prove the change was saved.
-        HttpResponseMessage getResponse = await Client.GetAsync($"/api/projects/{project.Id}");
+        HttpResponseMessage getResponse = await Client.GetAsync($"/api/v1/projects/{project.Id}");
 
         Assert.That(getResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         ProjectResponse saved = await getResponse.ReadDataAsync<ProjectResponse>();
@@ -33,7 +33,7 @@ public class UpdateProjectTests : IntegrationTestBase
     {
         ProjectResponse project = await Client.CreateProjectAsync(status: ProjectStatus.Active);
 
-        HttpResponseMessage response = await Client.PutRawJsonAsync($"/api/projects/{project.Id}", """{"name":"Renamed"}""");
+        HttpResponseMessage response = await Client.PutRawJsonAsync($"/api/v1/projects/{project.Id}", """{"name":"Renamed"}""");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
     }
