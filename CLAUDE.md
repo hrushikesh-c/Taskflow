@@ -93,7 +93,7 @@ Every error is `ProblemDetails` (`application/problem+json`) with the correlatio
 This order takes precedence over the README roadmap.
 
 1. **Tests:** project setup (done), then endpoint tests written with each contract change below
-2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors (done), drop `ApiResponse<T>` (done), routes and queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
+2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors (done), drop `ApiResponse<T>` (done), routes (done), queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
 3. **JWT authentication**, with tests
 4. **Angular frontend:** login, then projects, then tasks
 
@@ -131,10 +131,9 @@ Mostly found by reading the code. Reproduce each with a failing test before fixi
 
 - **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset returns 500 (confirmed), because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
 - **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500, confirmed).
-- **Numeric status filter:** `GET /api/projects?status=1` is accepted, while request bodies reject numeric statuses with a 400.
+- **Numeric status filter:** `GET /api/v1/projects?status=1` is accepted, while request bodies reject numeric statuses with a 400.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
-- **Task order:** `GET /api/projects/{id}/with-taskItems` returns tasks in no fixed order (no `OrderBy` on the `Include`).
-- **Route constraints:** `PUT` and `DELETE /api/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so for `id = 0` only `PUT` and `DELETE` return a `detail`.
+- **Route constraints:** `PUT` and `DELETE /api/v1/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so for `id = 0` only `PUT` and `DELETE` return a `detail`.
 - **Lost updates:** no concurrency token, so concurrent `PUT`s silently overwrite each other.
 - **Cancellation:** no `CancellationToken` is passed to EF, and a client disconnect is logged as a 500.
 
