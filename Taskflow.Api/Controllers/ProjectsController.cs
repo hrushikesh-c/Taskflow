@@ -82,9 +82,7 @@ public class ProjectsController : ControllerBase
 
         if (project is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(project);
@@ -102,9 +100,7 @@ public class ProjectsController : ControllerBase
 
         if (project == null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectWithTasksResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = new ProjectWithTasksResponse
@@ -144,9 +140,7 @@ public class ProjectsController : ControllerBase
 
         if (updatedProject is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<ProjectResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(updatedProject);
@@ -164,9 +158,7 @@ public class ProjectsController : ControllerBase
 
         if (!isDeleted)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<bool>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "Project deleted successfully.");

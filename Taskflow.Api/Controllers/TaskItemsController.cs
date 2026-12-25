@@ -46,9 +46,7 @@ public class TaskItemsController : ControllerBase
 
         if (createdTaskItem is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(createdTaskItem);
@@ -69,9 +67,7 @@ public class TaskItemsController : ControllerBase
 
         if (taskItems is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<List<TaskItemResponse>>("Project not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = taskItems.Select(MapToResponse).ToList();
@@ -89,9 +85,7 @@ public class TaskItemsController : ControllerBase
 
         if (taskItem is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("TaskItem not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(taskItem);
@@ -117,9 +111,7 @@ public class TaskItemsController : ControllerBase
 
         if (taskItem is null)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<TaskItemResponse>("TaskItem not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = MapToResponse(taskItem);
@@ -137,9 +129,7 @@ public class TaskItemsController : ControllerBase
 
         if (!isDeleted)
         {
-            var errorResponse = ApiResponseHelper.CreateErrorResponse<bool>("TaskItem not found.");
-
-            return NotFound(errorResponse);
+            return Problem(detail: "TaskItem not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
         var apiResponse = ApiResponseHelper.CreateSuccessResponse(true, "TaskItem deleted successfully.");
