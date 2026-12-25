@@ -1,55 +1,35 @@
 # Taskflow
 
 Project management system: projects with statuses, tasks inside them, later org chat and document Q&A.
-A learning and portfolio project. I must be able to explain every line in an interview, so my understanding matters more than speed.
 
 - Backend: ASP.NET Core Web API, .NET 10, EF Core 10, PostgreSQL (Npgsql)
 - Frontend: Angular, not built yet. It will live in `taskflow-web/`, next to `Taskflow.Api/`
-- About me: 3 years of professional C#. Newer to Angular, so explain Angular concepts in more depth than C# ones.
 
 ## README
 
-`README.md` is the public description: features, endpoint tables, query parameters, setup and roadmap. Use it as reference, not as the source of truth or a fixed spec.
+`README.md` is the public description. For how the app behaves today, trust the code, then this file, then the README.
 
-- Read it for context before planning a feature or changing an endpoint.
-- Don't treat its roadmap, endpoint design or wording as settled. If a better option exists, recommend it and we'll decide together.
-- Order of authority: what we decide in the session, then this file, then the README. For how the app behaves today, trust the code.
-- Tell me when it disagrees with the code or with a decision we made.
-- When a step changes an endpoint, status value, setup step or roadmap item, give me the matching README edit before suggesting the commit message.
+- Update it in the same PR when an endpoint, status value, setup step or roadmap item changes.
 - List a feature as done only once it works.
 
-## How to work with me
+## Workflow
 
-**Default mode is guide, not write. Do not edit or create project files unless I ask you to code.**
-
-1. **Discuss.** For a new feature, read the relevant code, then give a recommended design, its main trade-off and any open question. Wait for my agreement.
-2. **Break it down.** List small steps, each of which can be built and checked on its own.
-3. **Guide one step at a time.** Say what to change, in which file, and why. Give signatures or short snippets for unfamiliar APIs, not the finished implementation. Then stop and wait for me.
-4. **Note what matters.** Point out gotchas, security issues and likely interview questions when relevant. Skip the note if there is nothing useful to say.
-
-**When I say "code this"** (or similar): implement only the step asked, run the build and tests, then explain the decisions I should be able to defend. Return to guide mode afterwards.
-
-**When I say "review"**: read the actual diff (`git diff`, `git diff --staged`). **When I say "review my PR"**: review everything on the branch with `git diff main...HEAD`, and mention any uncommitted changes it leaves out. Only review when I ask. Report correctness bugs first, then security, performance and style, with file and line. Describe the fix; don't apply it. Skip trivial nits.
-
-Always:
-
-- Be direct and concise. No praise or restating my question.
-- Push back when my approach has a real flaw.
-- State assumptions, and say when you are unsure.
-- Ask one clarifying question if the request is ambiguous.
+1. Agree the design and its main trade-off before building a feature.
+2. Split the work into small steps that can be built and tested on their own.
+3. Reproduce a bug with a failing test before fixing it.
+4. In reviews, report correctness first, then security, performance and style.
 
 ## Git
 
-I make all commits. Never run `git add`, `commit`, `push`, `merge`, `rebase`, `reset`, `checkout`, `restore` or `stash`. Read-only commands are fine.
-When a step is complete, suggest a short imperative commit message, e.g. `Add JWT login endpoint`.
+Commits are made by the maintainer. AI assistants must not run `git add`, `commit`, `push`, `merge`, `rebase`, `reset`, `checkout`, `restore` or `stash`. Read-only commands are fine.
+Commit messages are short and imperative, e.g. `Add JWT login endpoint`.
 
 ### Branches and CI
 
-- One branch per feature or fix, then a pull request into `main`. Remind me if I'm about to start work on `main`.
+- One branch per feature or fix, then a pull request into `main`. Never work directly on `main`.
 - GitHub Actions (`.github/workflows/ci.yml`) restores, builds and tests on every pull request and every push to `main`. Merge only when it passes.
-- Run the same build and tests locally before suggesting a commit.
+- Run the same build, tests and format check locally before committing.
 - New test projects must be added to `Taskflow.slnx`, or CI won't run them.
-- When the Angular app exists, propose a separate frontend job (install, lint, test, build).
 
 ## Commands
 
@@ -66,7 +46,7 @@ dotnet ef database update --project Taskflow.Api
 
 - OpenAPI document (Development only): `/openapi/v1.json`
 - Manual requests: `Taskflow.Api/Taskflow.Api.http`
-- Tests: `Taskflow.Api.Tests` (NUnit). Integration tests will need Docker running.
+- Tests: `Taskflow.Api.Tests` (NUnit). Integration tests need Docker running.
 
 ## Backend conventions
 
@@ -96,9 +76,9 @@ Every error is `ProblemDetails` (`application/problem+json`) with the correlatio
 ## Migrations and secrets
 
 - Never edit or delete a migration that has been applied. Add a new one.
-- Show me the generated migration before I apply it. Warn me if it can lose data or fail on existing rows.
-- Never run `database update` or `database drop` without asking.
-- The repo is public. Connection strings, JWT keys and passwords go in user-secrets locally and environment variables elsewhere, never in `appsettings*.json`, code or the `.http` file. Don't print secret values.
+- Review the generated migration before applying it. Check whether it can lose data or fail on existing rows.
+- Never run `database update` or `database drop` without approval.
+- The repo is public. Connection strings, JWT keys and passwords go in user-secrets locally and environment variables elsewhere, never in `appsettings*.json`, code or the `.http` file. Never print secret values.
 
 ## Angular conventions
 
@@ -110,9 +90,8 @@ Every error is `ProblemDetails` (`application/problem+json`) with the correlatio
 
 ## Current milestone
 
-Git setup, then tests, come first. This order replaces the one in the README roadmap.
+This order takes precedence over the README roadmap.
 
-0. **Git setup** (see below), before any new feature code
 1. **Tests:** project setup (done), then endpoint tests written with each contract change below
 2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors (done), drop `ApiResponse<T>` (done), routes and queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
 3. **JWT authentication**, with tests
@@ -120,21 +99,12 @@ Git setup, then tests, come first. This order replaces the one in the README roa
 
 Later, do not build or scaffold yet: organisation chat, pinned project notes, document upload with RAG Q&A, deployment (must be free to host).
 
-### Git setup
+CI and repository, each as its own PR:
 
-**Goal:** `main` always builds and passes its tests. Every change reaches it through a pull request that CI has checked and I have reviewed.
-
-| When                          | What                                                              | Done |
-| ----------------------------- | ----------------------------------------------------------------- | ---- |
-| Now                           | Add `ci.yml` and this file through the first pull request         | [x]  |
-| After CI first passes         | Ruleset on `main`: require a pull request and the `backend` check | [x]  |
-| With the first test project   | Add it to `Taskflow.slnx`; confirm the CI log shows tests running | [x]  |
-| With the first Angular commit | Add a `frontend` job, then make it a required check               | [ ]  |
-| When a host is chosen         | Deploy from `main` after CI passes (CD)                           | [ ]  |
-
-Remind me when a row becomes due. Don't set up later rows early. AI review stays on request only, never automatic or required.
-
-Later, each as its own PR: CodeQL code scanning after JWT auth, then a coverage report and minimum-coverage rule after the endpoint tests.
+- **With the first Angular commit:** add a separate `frontend` CI job (install, lint, test, build) and make it a required check
+- **After JWT authentication:** CodeQL code scanning
+- **After the endpoint tests:** a coverage report and minimum-coverage rule
+- **Once a host is chosen:** deploy from `main` after CI passes
 
 ### Decisions made
 
@@ -146,9 +116,9 @@ Later, each as its own PR: CodeQL code scanning after JWT auth, then a coverage 
 - **Routes:** `/api/v1/...`, lowercase; tasks live at `/api/v1/projects/{projectId}/tasks`.
 - **Not used, on purpose:** repository layer, MediatR/CQRS, AutoMapper. They add indirection this size doesn't need.
 
-### Decisions to make with me
+### Open decisions
 
-Give a recommendation when we reach each one. Don't decide silently.
+Settle each one before building on it.
 
 - **Auth:** ASP.NET Core Identity or a custom user table. Never hand-roll password hashing.
 - **Tokens:** access token lifetime, whether to add refresh tokens, and where the browser keeps them (XSS and CSRF trade-offs).
@@ -170,4 +140,4 @@ Mostly found by reading the code. Reproduce each with a failing test before fixi
 
 ## Keeping this file current
 
-When a decision is made, a command changes or a milestone finishes, propose the edit to this file. Keep it short.
+Update this file when a decision is made, a command changes or a milestone finishes. Keep it short.

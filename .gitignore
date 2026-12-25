@@ -16,3 +16,6 @@ TestResults/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Personal Claude Code instructions
+CLAUDE.local.md
