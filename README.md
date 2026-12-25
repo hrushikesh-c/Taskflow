@@ -123,8 +123,8 @@ Taskflow.Api/
 ### Setup
 
 ```bash
-git clone https://github.com/hrushikesh-c/Taskflow.git
-cd Taskflow/Taskflow.Api
+git clone https://github.com/hrushikesh-c/taskflow-project-management.git
+cd taskflow-project-management/Taskflow.Api
 
 # Store the connection string outside source control
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" \
