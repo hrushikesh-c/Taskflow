@@ -13,7 +13,6 @@ public class NotFoundTests : IntegrationTestBase
         """{"name":"x","title":"Some task","description":"Some description","status":"Completed"}""";
 
     [TestCase("GET", "/api/v1/projects/999", "Project not found.")]
-    [TestCase("GET", "/api/v1/projects/999/with-taskItems", "Project not found.")]
     [TestCase("PUT", "/api/v1/projects/999", "Project not found.")]
     [TestCase("DELETE", "/api/v1/projects/999", "Project not found.")]
     [TestCase("GET", "/api/v1/projects/999/tasks", "Project not found.")]

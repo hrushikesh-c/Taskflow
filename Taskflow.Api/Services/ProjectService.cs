@@ -80,14 +80,6 @@ public class ProjectService : IProjectService
             .FirstOrDefaultAsync(p => p.Id == id);
     }
 
-    public async Task<Project?> GetProjectWithTaskItemsAsync(int id)
-    {
-        return await _context.Projects
-            .AsNoTracking()
-            .Include(p => p.TaskItems)
-            .FirstOrDefaultAsync(p => p.Id == id);
-    }
-
     public async Task<Project?> UpdateAsync(int id, Project updatedProject)
     {
         var existingProject = await _context.Projects.FindAsync(id);

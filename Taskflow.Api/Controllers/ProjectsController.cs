@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
-using Taskflow.Api.DTOs.Tasks;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -78,36 +77,6 @@ public class ProjectsController : ControllerBase
         }
 
         var response = MapToResponse(project);
-
-        return Ok(response);
-    }
-
-    [HttpGet("{id:int:min(1)}/with-taskItems")]
-    public async Task<ActionResult<ProjectWithTasksResponse>> GetProjectWithTaskItems([FromRoute] int id)
-    {
-        var project = await _projectService.GetProjectWithTaskItemsAsync(id);
-
-        if (project == null)
-        {
-            return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
-        }
-
-        var response = new ProjectWithTasksResponse
-        {
-            Id = project.Id,
-            Name = project.Name,
-            Description = project.Description,
-            Status = project.Status,
-            CreatedAtUtc = project.CreatedAtUtc,
-            TaskItems = project.TaskItems.Select(task => new TaskItemResponse
-            {
-                Id = task.Id,
-                Title = task.Title,
-                Description = task.Description,
-                Status = task.Status,
-                DueDate = task.DueDate
-            }).ToList()
-        };
 
         return Ok(response);
     }
