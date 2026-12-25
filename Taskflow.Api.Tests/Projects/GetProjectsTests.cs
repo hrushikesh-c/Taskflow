@@ -79,4 +79,28 @@ public class GetProjectsTests : IntegrationTestBase
         PagedResponse<ProjectResponse> page = await response.ReadDataAsync<PagedResponse<ProjectResponse>>();
         Assert.That(page.Items.Select(project => project.Name), Is.EqualTo(expectedNames));
     }
+
+    [Test]
+    public async Task GetAll_WithHugePageNumber_ReturnsBadRequest()
+    {
+        HttpResponseMessage response = await Client.GetAsync("/api/v1/projects?pageNumber=2147483647&pageSize=100");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        ValidationProblemDetails? problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        Assert.That(problem!.Errors.Keys, Is.EqualTo(new[] { "PageNumber" }));
+    }
+
+    [Test]
+    public async Task GetAll_WithLargestAllowedPage_ReturnsEmptyPage()
+    {
+        HttpResponseMessage response = await Client.GetAsync("/api/v1/projects?pageNumber=1000000&pageSize=100");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        PagedResponse<ProjectResponse> page = await response.ReadDataAsync<PagedResponse<ProjectResponse>>();
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(page.Items, Is.Empty);
+            Assert.That(page.PageNumber, Is.EqualTo(1_000_000));
+        }
+    }
 }
