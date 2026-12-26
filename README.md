@@ -155,9 +155,29 @@ dotnet test Taskflow.slnx
 
 ## Roadmap
 
-- [ ] Unit and integration tests
-- [ ] Authentication and authorization (JWT)
-- [ ] Angular frontend (standalone components, signals)
-- [ ] Organisation-scoped project chat
+**Backend**
+
+- [x] Projects and tasks API with paging, filtering and sorting
+- [x] Integration tests against PostgreSQL, run in CI
+- [ ] UUIDv7 IDs and database constraints
+- [ ] Search, and task filters
+- [ ] Swagger UI
+- [ ] Registration and login (JWT), with each user's projects kept private
+- [ ] Rate limiting and usage limits
+
+**Frontend**
+
+- [ ] Angular app: login, projects and tasks
+- [ ] Live deployment with a demo account
+- [ ] Task board with drag and drop
+
+**Documents**
+
+- [ ] Document upload
+- [ ] Question answering over uploaded documents (RAG)
+
+**Maybe later**
+
+- [ ] Teams and shared projects
 - [ ] Pinned project notes
-- [ ] Document upload with RAG-based Q&A over project documents
+- [ ] Team chat
