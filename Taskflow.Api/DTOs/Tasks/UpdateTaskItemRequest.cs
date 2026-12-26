@@ -16,5 +16,5 @@ public class UpdateTaskItemRequest
     [Required]
     public TaskItemStatus? Status { get; set; }
 
-    public DateTime? DueDate { get; set; }
+    public DateOnly? DueDate { get; set; }
 }

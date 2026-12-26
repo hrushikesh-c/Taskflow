@@ -29,4 +29,21 @@ public class UpdateTaskItemTests : IntegrationTestBase
         ValidationProblemDetails? problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         Assert.That(problem!.Errors.Keys, Is.EqualTo(new[] { "Status" }));
     }
+
+    [Test]
+    public async Task Update_WithPlainDueDate_StoresTheSameDay()
+    {
+        ProjectResponse project = await Client.CreateProjectAsync();
+        TaskItemResponse task = await Client.CreateTaskItemAsync(project.Id);
+        string url = $"/api/v1/projects/{project.Id}/tasks/{task.Id}";
+
+        HttpResponseMessage response = await Client.PutRawJsonAsync(
+            url,
+            """{"title":"Task","description":"A test task.","status":"Pending","dueDate":"2026-12-15"}""");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+
+        string body = await Client.GetStringAsync(url);
+        Assert.That(body, Does.Contain("\"dueDate\":\"2026-12-15\""));
+    }
 }
