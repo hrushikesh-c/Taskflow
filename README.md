@@ -77,7 +77,7 @@ Values are case-insensitive. Unknown values and numbers out of range return `400
 | PUT    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Update a task                 |
 | DELETE | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Delete a task                 |
 
-`GET /api/v1/projects/{projectId}/tasks` accepts `pageNumber` and `pageSize` with the same limits, and returns tasks in ID order.
+`GET /api/v1/projects/{projectId}/tasks` accepts `pageNumber` and `pageSize` with the same limits, and returns tasks in ID order, oldest first.
 
 ### Example responses
 
@@ -87,7 +87,7 @@ Values are case-insensitive. Unknown values and numbers out of range return `400
 {
     "items": [
         {
-            "id": 1,
+            "id": "01a1c500-88c8-7d2a-9f06-3b8e51c2a704",
             "name": "Website redesign",
             "description": "Q1 refresh",
             "status": "Active",
@@ -103,7 +103,7 @@ Values are case-insensitive. Unknown values and numbers out of range return `400
 }
 ```
 
-`GET /api/v1/projects/999` returns `404 Not Found`:
+`GET /api/v1/projects/01900000-0000-7000-8000-000000000000` returns `404 Not Found`:
 
 ```json
 {
@@ -120,7 +120,7 @@ Values are case-insensitive. Unknown values and numbers out of range return `400
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- PostgreSQL
+- PostgreSQL 18 or newer (the migrations use `uuidv7()`)
 - EF Core CLI: `dotnet tool install --global dotnet-ef`
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/), to run the tests
 
@@ -159,7 +159,8 @@ dotnet test Taskflow.slnx
 
 - [x] Projects and tasks API with paging, filtering and sorting
 - [x] Integration tests against PostgreSQL, run in CI
-- [ ] UUIDv7 IDs and database constraints
+- [x] UUIDv7 IDs
+- [ ] Database constraints
 - [ ] Search, and task filters
 - [ ] Swagger UI
 - [ ] Registration and login (JWT), with each user's projects kept private
