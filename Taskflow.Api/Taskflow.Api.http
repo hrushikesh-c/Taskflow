@@ -226,9 +226,6 @@ GET {{baseUrl}}/api/v1/projects?sortBy=createdAtUtc&sortOrder=asc
 ### [200] List projects - sort by createdAtUtc desc
 GET {{baseUrl}}/api/v1/projects?sortBy=createdAtUtc&sortOrder=desc
 
-### [200] List projects - unknown sortBy falls back to ID order
-GET {{baseUrl}}/api/v1/projects?sortBy=foo
-
 ### [200] List projects - first page of 2
 GET {{baseUrl}}/api/v1/projects?pageNumber=1&pageSize=2
 
@@ -244,8 +241,17 @@ GET {{baseUrl}}/api/v1/projects?pageNumber=1000&pageSize=10
 ### [400] List projects - unknown status
 GET {{baseUrl}}/api/v1/projects?status=Foo
 
+### [400] List projects - unknown sortBy
+GET {{baseUrl}}/api/v1/projects?sortBy=foo
+
+### [400] List projects - unknown sortOrder
+GET {{baseUrl}}/api/v1/projects?sortOrder=foo
+
 ### [400] List projects - pageNumber below 1
 GET {{baseUrl}}/api/v1/projects?pageNumber=0
+
+### [400] List projects - pageNumber over 1,000,000
+GET {{baseUrl}}/api/v1/projects?pageNumber=2147483647&pageSize=100
 
 ### [400] List projects - pageSize below 1
 GET {{baseUrl}}/api/v1/projects?pageSize=0
@@ -465,11 +471,17 @@ Content-Type: application/json
 # GET /api/v1/projects/{projectId}/tasks
 # ==========================================================
 
-### [200] List tasks
+### [200] List tasks - defaults: page 1, 10 per page, ordered by ID
 GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 
-### [200] List tasks - project without tasks returns an empty list
+### [200] List tasks - second page of 1
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks?pageNumber=2&pageSize=1
+
+### [200] List tasks - project without tasks returns an empty page
 GET {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks
+
+### [400] List tasks - pageSize over 100
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks?pageSize=101
 
 ### [404] List tasks - project does not exist
 GET {{baseUrl}}/api/v1/projects/999999/tasks
@@ -612,11 +624,11 @@ Content-Type: application/json
     "dueDate": "2026-12-15T10:00:00+05:30"
 }
 
-### [500] Huge page number - should not be a 500
-GET {{baseUrl}}/api/v1/projects?pageNumber=2147483647&pageSize=100
-
 ### [200] Numeric status in the query string - accepted here, but rejected in a request body
 GET {{baseUrl}}/api/v1/projects?status=1
+
+### [200] Numeric sortBy in the query string - should be rejected too
+GET {{baseUrl}}/api/v1/projects?sortBy=1
 
 ### [404] Update project 0 - has a "detail", but GET /api/v1/projects/0 has none
 PUT {{baseUrl}}/api/v1/projects/0

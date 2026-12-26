@@ -9,9 +9,9 @@ Users can create projects, break them into tasks, and track the status of each.
 
 - **Projects:** create, read, update and delete projects, each with its own status (`Planning`, `Active`, `Completed`, `OnHold`, `Archived`).
 - **Tasks:** each project has its own tasks with independent statuses (`Pending`, `InProgress`, `Completed`, `Cancelled`) and optional due dates.
-- **Filtering, sorting and pagination:** filter projects by status, sort by name, status or creation date, and page through results.
+- **Filtering, sorting and pagination:** filter projects by status, sort by name, status or creation date, and page through project and task lists.
 - **Request validation:** DTO-level validation with clear error messages.
-- **Consistent API responses:** successful requests return the resource itself, and project lists include page metadata. Deletes return `204 No Content`.
+- **Consistent API responses:** successful requests return the resource itself, and lists include page metadata. Deletes return `204 No Content`.
 - **Standard errors:** every error returns RFC 9457 `ProblemDetails` with a trace ID. Exception details are shown only in Development.
 - **Correlation IDs:** each request carries an `X-Correlation-ID` header, either from the caller or generated, which is used in logs and returned in the response.
 
@@ -33,6 +33,7 @@ Taskflow.Api/
 ├── Data/          # TaskflowDbContext and relationship configuration
 ├── Models/        # EF Core entities (Project, TaskItem)
 ├── DTOs/          # Request/response contracts, kept separate from entities
+├── Extensions/    # Shared paging for database queries
 ├── Middleware/    # Exception handler and correlation ID middleware
 └── Migrations/    # EF Core migrations
 ```
@@ -56,23 +57,27 @@ Taskflow.Api/
 
 **Query parameters for `GET /api/v1/projects`:**
 
-| Parameter    | Example                          | Notes                   |
-| ------------ | -------------------------------- | ----------------------- |
-| `status`     | `Active`                         | Case-insensitive filter |
-| `sortBy`     | `name`, `status`, `createdAtUtc` | Defaults to ID order    |
-| `sortOrder`  | `asc` / `desc`                   | Default `asc`           |
-| `pageNumber` | `1`                              | Minimum 1               |
-| `pageSize`   | `10`                             | 1–100, default 10       |
+| Parameter    | Example                          | Notes                  |
+| ------------ | -------------------------------- | ---------------------- |
+| `status`     | `Active`                         | Filters by status      |
+| `sortBy`     | `name`, `status`, `createdAtUtc` | Defaults to ID order   |
+| `sortOrder`  | `asc` / `desc`                   | Default `asc`          |
+| `pageNumber` | `1`                              | 1–1,000,000, default 1 |
+| `pageSize`   | `10`                             | 1–100, default 10      |
+
+Values are case-insensitive. Unknown values and numbers out of range return `400 Bad Request`.
 
 ### Tasks
 
-| Method | Endpoint                                          | Description            |
-| ------ | ------------------------------------------------- | ---------------------- |
-| GET    | `/api/v1/projects/{projectId}/tasks`              | List a project's tasks |
-| GET    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Get a task             |
-| POST   | `/api/v1/projects/{projectId}/tasks`              | Create a task          |
-| PUT    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Update a task          |
-| DELETE | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Delete a task          |
+| Method | Endpoint                                          | Description                   |
+| ------ | ------------------------------------------------- | ----------------------------- |
+| GET    | `/api/v1/projects/{projectId}/tasks`              | List a project's tasks (page) |
+| GET    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Get a task                    |
+| POST   | `/api/v1/projects/{projectId}/tasks`              | Create a task                 |
+| PUT    | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Update a task                 |
+| DELETE | `/api/v1/projects/{projectId}/tasks/{taskItemId}` | Delete a task                 |
+
+`GET /api/v1/projects/{projectId}/tasks` accepts `pageNumber` and `pageSize` with the same limits, and returns tasks in ID order.
 
 ### Example responses
 
