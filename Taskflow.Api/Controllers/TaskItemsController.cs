@@ -7,7 +7,7 @@ using Taskflow.Api.Services.Interfaces;
 namespace Taskflow.Api.Controllers;
 
 [ApiController]
-[Route("api/v1/projects/{projectId:int:min(1)}/tasks")]
+[Route("api/v1/projects/{projectId:guid}/tasks")]
 public class TaskItemsController : ControllerBase
 {
     private readonly ITaskItemService _taskItemService;
@@ -30,7 +30,7 @@ public class TaskItemsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<TaskItemResponse>> Create([FromRoute] int projectId, [FromBody] CreateTaskItemRequest request)
+    public async Task<ActionResult<TaskItemResponse>> Create([FromRoute] Guid projectId, [FromBody] CreateTaskItemRequest request)
     {
         var taskItem = new TaskItem()
         {
@@ -56,7 +56,7 @@ public class TaskItemsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<PagedResponse<TaskItemResponse>>> GetAll([FromRoute] int projectId, [FromQuery] PaginationParameters pagination)
+    public async Task<ActionResult<PagedResponse<TaskItemResponse>>> GetAll([FromRoute] Guid projectId, [FromQuery] PaginationParameters pagination)
     {
         var pagedTaskItems = await _taskItemService.GetAllByProjectIdAsync(projectId, pagination);
 
@@ -77,8 +77,8 @@ public class TaskItemsController : ControllerBase
         return Ok(pagedResponse);
     }
 
-    [HttpGet("{taskItemId:int:min(1)}")]
-    public async Task<ActionResult<TaskItemResponse>> GetById([FromRoute] int projectId, [FromRoute] int taskItemId)
+    [HttpGet("{taskItemId:guid}")]
+    public async Task<ActionResult<TaskItemResponse>> GetById([FromRoute] Guid projectId, [FromRoute] Guid taskItemId)
     {
         var taskItem = await _taskItemService.GetByIdAsync(projectId, taskItemId);
 
@@ -92,8 +92,8 @@ public class TaskItemsController : ControllerBase
         return Ok(response);
     }
 
-    [HttpPut("{taskItemId:int:min(1)}")]
-    public async Task<ActionResult<TaskItemResponse>> Update([FromRoute] int projectId, [FromRoute] int taskItemId, [FromBody] UpdateTaskItemRequest request)
+    [HttpPut("{taskItemId:guid}")]
+    public async Task<ActionResult<TaskItemResponse>> Update([FromRoute] Guid projectId, [FromRoute] Guid taskItemId, [FromBody] UpdateTaskItemRequest request)
     {
         var updatedTaskItem = new TaskItem()
         {
@@ -115,8 +115,8 @@ public class TaskItemsController : ControllerBase
         return Ok(response);
     }
 
-    [HttpDelete("{taskItemId:int:min(1)}")]
-    public async Task<IActionResult> Delete([FromRoute] int projectId, [FromRoute] int taskItemId)
+    [HttpDelete("{taskItemId:guid}")]
+    public async Task<IActionResult> Delete([FromRoute] Guid projectId, [FromRoute] Guid taskItemId)
     {
         bool isDeleted = await _taskItemService.DeleteAsync(projectId, taskItemId);
 

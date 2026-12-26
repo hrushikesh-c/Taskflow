@@ -12,14 +12,16 @@ public class NotFoundTests : IntegrationTestBase
     private const string ValidBody =
         """{"name":"x","title":"Some task","description":"Some description","status":"Completed"}""";
 
-    [TestCase("GET", "/api/v1/projects/999", "Project not found.")]
-    [TestCase("PUT", "/api/v1/projects/999", "Project not found.")]
-    [TestCase("DELETE", "/api/v1/projects/999", "Project not found.")]
-    [TestCase("GET", "/api/v1/projects/999/tasks", "Project not found.")]
-    [TestCase("POST", "/api/v1/projects/999/tasks", "Project not found.")]
-    [TestCase("GET", "/api/v1/projects/999/tasks/999", "Task not found.")]
-    [TestCase("PUT", "/api/v1/projects/999/tasks/999", "Task not found.")]
-    [TestCase("DELETE", "/api/v1/projects/999/tasks/999", "Task not found.")]
+    private const string MissingId = "01900000-0000-7000-8000-000000000000";
+
+    [TestCase("GET", $"/api/v1/projects/{MissingId}", "Project not found.")]
+    [TestCase("PUT", $"/api/v1/projects/{MissingId}", "Project not found.")]
+    [TestCase("DELETE", $"/api/v1/projects/{MissingId}", "Project not found.")]
+    [TestCase("GET", $"/api/v1/projects/{MissingId}/tasks", "Project not found.")]
+    [TestCase("POST", $"/api/v1/projects/{MissingId}/tasks", "Project not found.")]
+    [TestCase("GET", $"/api/v1/projects/{MissingId}/tasks/{MissingId}", "Task not found.")]
+    [TestCase("PUT", $"/api/v1/projects/{MissingId}/tasks/{MissingId}", "Task not found.")]
+    [TestCase("DELETE", $"/api/v1/projects/{MissingId}/tasks/{MissingId}", "Task not found.")]
     public async Task MissingResource_ReturnsProblemDetailsWithDetail(string method, string url, string expectedDetail)
     {
         HttpResponseMessage response = await SendAsync(method, url);
@@ -29,8 +31,8 @@ public class NotFoundTests : IntegrationTestBase
     }
 
     [TestCase("GET", "/api/nope", HttpStatusCode.NotFound)]
-    [TestCase("GET", "/api/v1/projects/0", HttpStatusCode.NotFound)]
-    [TestCase("PATCH", "/api/v1/projects/1", HttpStatusCode.MethodNotAllowed)]
+    [TestCase("GET", "/api/v1/projects/1", HttpStatusCode.NotFound)]
+    [TestCase("PATCH", $"/api/v1/projects/{MissingId}", HttpStatusCode.MethodNotAllowed)]
     public async Task RequestWithoutEndpoint_ReturnsProblemDetails(string method, string url, HttpStatusCode expectedStatus)
     {
         HttpResponseMessage response = await SendAsync(method, url);

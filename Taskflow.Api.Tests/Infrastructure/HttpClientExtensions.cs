@@ -24,7 +24,7 @@ public static class HttpClientExtensions
     // Arrange helper: creates a task through the API and fails fast if that breaks.
     public static async Task<TaskItemResponse> CreateTaskItemAsync(
         this HttpClient client,
-        int projectId,
+        Guid projectId,
         string title = "Test Task")
     {
         CreateTaskItemRequest request = new() { Title = title, Description = "A test task." };

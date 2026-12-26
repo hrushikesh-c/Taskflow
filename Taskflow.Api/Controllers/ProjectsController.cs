@@ -66,8 +66,8 @@ public class ProjectsController : ControllerBase
         return Ok(pagedResponse);
     }
 
-    [HttpGet("{id:int:min(1)}")]
-    public async Task<ActionResult<ProjectResponse>> GetById([FromRoute] int id)
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<ProjectResponse>> GetById([FromRoute] Guid id)
     {
         var project = await _projectService.GetByIdAsync(id);
 
@@ -81,8 +81,8 @@ public class ProjectsController : ControllerBase
         return Ok(response);
     }
 
-    [HttpPut("{id:int}")]
-    public async Task<ActionResult<ProjectResponse>> Update([FromRoute] int id, [FromBody] UpdateProjectRequest request)
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<ProjectResponse>> Update([FromRoute] Guid id, [FromBody] UpdateProjectRequest request)
     {
         var projectToUpdate = new Project
         {
@@ -103,8 +103,8 @@ public class ProjectsController : ControllerBase
         return Ok(response);
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete([FromRoute] int id)
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete([FromRoute] Guid id)
     {
         bool isDeleted = await _projectService.DeleteAsync(id);
 

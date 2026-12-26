@@ -26,7 +26,7 @@ public class CreateProjectTests : IntegrationTestBase
         ProjectResponse created = await response.ReadDataAsync<ProjectResponse>();
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(created.Id, Is.GreaterThan(0));
+            Assert.That(created.Id.Version, Is.EqualTo(7));
             Assert.That(created.Name, Is.EqualTo(request.Name));
             Assert.That(created.Description, Is.EqualTo(request.Description));
             Assert.That(created.Status, Is.EqualTo(request.Status));
