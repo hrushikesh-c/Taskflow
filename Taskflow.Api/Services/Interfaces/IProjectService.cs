@@ -10,9 +10,9 @@ public interface IProjectService
 
     public Task<Project> CreateAsync(Project project);
 
-    public Task<Project?> GetByIdAsync(int id);
+    public Task<Project?> GetByIdAsync(Guid id);
 
-    public Task<Project?> UpdateAsync(int id, Project updatedProject);
+    public Task<Project?> UpdateAsync(Guid id, Project updatedProject);
 
-    public Task<bool> DeleteAsync(int id);
+    public Task<bool> DeleteAsync(Guid id);
 }

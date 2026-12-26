@@ -21,6 +21,7 @@ public class CreateTaskItemTests : IntegrationTestBase
         TaskItemResponse created = await response.ReadDataAsync<TaskItemResponse>();
         using (Assert.EnterMultipleScope())
         {
+            Assert.That(created.Id.Version, Is.EqualTo(7));
             Assert.That(created.Title, Is.EqualTo(request.Title));
             Assert.That(response.Headers.Location?.AbsolutePath, Is.EqualTo($"{url}/{created.Id}"));
         }

@@ -16,7 +16,7 @@ public class TaskItemService : ITaskItemService
         _context = context;
     }
 
-    public async Task<TaskItem?> CreateAsync(int projectId, TaskItem taskItem)
+    public async Task<TaskItem?> CreateAsync(Guid projectId, TaskItem taskItem)
     {
         bool projectExist = await _context.Projects.AnyAsync(p => p.Id == projectId);
 
@@ -32,7 +32,7 @@ public class TaskItemService : ITaskItemService
         return taskItem;
     }
 
-    public async Task<PagedResponse<TaskItem>?> GetAllByProjectIdAsync(int projectId, PaginationParameters pagination)
+    public async Task<PagedResponse<TaskItem>?> GetAllByProjectIdAsync(Guid projectId, PaginationParameters pagination)
     {
         bool projectExists = await _context.Projects.AnyAsync(p => p.Id == projectId);
 
@@ -46,7 +46,7 @@ public class TaskItemService : ITaskItemService
             .ToPagedResponseAsync(pagination);
     }
 
-    public async Task<TaskItem?> GetByIdAsync(int projectId, int taskItemId)
+    public async Task<TaskItem?> GetByIdAsync(Guid projectId, Guid taskItemId)
     {
         return await _context.TaskItems
             .AsNoTracking()
@@ -55,7 +55,7 @@ public class TaskItemService : ITaskItemService
                 i.ProjectId == projectId);
     }
 
-    public async Task<TaskItem?> UpdateAsync(int projectId, int taskItemId, TaskItem updatedTaskItem)
+    public async Task<TaskItem?> UpdateAsync(Guid projectId, Guid taskItemId, TaskItem updatedTaskItem)
     {
         var existingTaskItem = await _context.TaskItems
             .FirstOrDefaultAsync(i =>
@@ -75,7 +75,7 @@ public class TaskItemService : ITaskItemService
         return existingTaskItem;
     }
 
-    public async Task<bool> DeleteAsync(int projectId, int taskItemId)
+    public async Task<bool> DeleteAsync(Guid projectId, Guid taskItemId)
     {
         var taskItem = await _context.TaskItems
             .FirstOrDefaultAsync(i =>

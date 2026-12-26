@@ -5,13 +5,13 @@ namespace Taskflow.Api.Services.Interfaces;
 
 public interface ITaskItemService
 {
-    public Task<TaskItem?> CreateAsync(int projectId, TaskItem taskItem);
+    public Task<TaskItem?> CreateAsync(Guid projectId, TaskItem taskItem);
 
-    public Task<TaskItem?> GetByIdAsync(int projectId, int taskItemId);
+    public Task<TaskItem?> GetByIdAsync(Guid projectId, Guid taskItemId);
 
-    public Task<PagedResponse<TaskItem>?> GetAllByProjectIdAsync(int projectId, PaginationParameters pagination);
+    public Task<PagedResponse<TaskItem>?> GetAllByProjectIdAsync(Guid projectId, PaginationParameters pagination);
 
-    public Task<TaskItem?> UpdateAsync(int projectId, int taskItemId, TaskItem updatedTaskItem);
+    public Task<TaskItem?> UpdateAsync(Guid projectId, Guid taskItemId, TaskItem updatedTaskItem);
 
-    public Task<bool> DeleteAsync(int projectId, int taskItemId);
+    public Task<bool> DeleteAsync(Guid projectId, Guid taskItemId);
 }

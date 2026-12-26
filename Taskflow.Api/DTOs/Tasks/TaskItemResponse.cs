@@ -4,7 +4,7 @@ namespace Taskflow.Api.DTOs.Tasks;
 
 public class TaskItemResponse
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string Title { get; set; } = string.Empty;
 

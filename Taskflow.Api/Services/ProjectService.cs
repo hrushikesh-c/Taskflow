@@ -57,14 +57,14 @@ public class ProjectService : IProjectService
         return await projects.ToPagedResponseAsync(query);
     }
 
-    public async Task<Project?> GetByIdAsync(int id)
+    public async Task<Project?> GetByIdAsync(Guid id)
     {
         return await _context.Projects
             .AsNoTracking()
             .FirstOrDefaultAsync(p => p.Id == id);
     }
 
-    public async Task<Project?> UpdateAsync(int id, Project updatedProject)
+    public async Task<Project?> UpdateAsync(Guid id, Project updatedProject)
     {
         var existingProject = await _context.Projects.FindAsync(id);
 
@@ -80,7 +80,7 @@ public class ProjectService : IProjectService
         return existingProject;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(Guid id)
     {
         var project = await _context.Projects.FindAsync(id);
 

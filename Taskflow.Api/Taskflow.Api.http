@@ -12,6 +12,7 @@
 @projectId = {{createProject.response.body.$.id}}
 @otherProjectId = {{createOtherProject.response.body.$.id}}
 @taskId = {{createTask.response.body.$.id}}
+@missingId = 01900000-0000-7000-8000-000000000000
 
 ###
 # ==========================================================
@@ -271,12 +272,12 @@ GET {{baseUrl}}/api/v1/projects?pageNumber=abc
 GET {{baseUrl}}/api/v1/projects/{{projectId}}
 
 ### [404] Get project - does not exist
-GET {{baseUrl}}/api/v1/projects/999999
+GET {{baseUrl}}/api/v1/projects/{{missingId}}
 
-### [404] Get project - ID below 1 matches no route, so there is no "detail"
-GET {{baseUrl}}/api/v1/projects/0
+### [404] Get project - a number is not a UUID and matches no route, so there is no "detail"
+GET {{baseUrl}}/api/v1/projects/1
 
-### [404] Get project - ID is not a number
+### [404] Get project - ID is not a UUID
 GET {{baseUrl}}/api/v1/projects/abc
 
 ###
@@ -346,7 +347,7 @@ Content-Type: application/json
 }
 
 ### [404] Update project - does not exist
-PUT {{baseUrl}}/api/v1/projects/999999
+PUT {{baseUrl}}/api/v1/projects/{{missingId}}
 Content-Type: application/json
 
 {
@@ -456,7 +457,7 @@ Content-Type: application/json
 }
 
 ### [404] Create task - project does not exist
-POST {{baseUrl}}/api/v1/projects/999999/tasks
+POST {{baseUrl}}/api/v1/projects/{{missingId}}/tasks
 Content-Type: application/json
 
 {
@@ -484,7 +485,7 @@ GET {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks
 GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks?pageSize=101
 
 ### [404] List tasks - project does not exist
-GET {{baseUrl}}/api/v1/projects/999999/tasks
+GET {{baseUrl}}/api/v1/projects/{{missingId}}/tasks
 
 ###
 # ==========================================================
@@ -495,7 +496,7 @@ GET {{baseUrl}}/api/v1/projects/999999/tasks
 GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}
 
 ### [404] Get task - does not exist
-GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/999999
+GET {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{missingId}}
 
 ### [404] Get task - belongs to another project
 GET {{baseUrl}}/api/v1/projects/{{otherProjectId}}/tasks/{{taskId}}
@@ -561,7 +562,7 @@ Content-Type: application/json
 }
 
 ### [404] Update task - does not exist
-PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/999999
+PUT {{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{missingId}}
 Content-Type: application/json
 
 {
@@ -629,16 +630,6 @@ GET {{baseUrl}}/api/v1/projects?status=1
 
 ### [200] Numeric sortBy in the query string - should be rejected too
 GET {{baseUrl}}/api/v1/projects?sortBy=1
-
-### [404] Update project 0 - has a "detail", but GET /api/v1/projects/0 has none
-PUT {{baseUrl}}/api/v1/projects/0
-Content-Type: application/json
-
-{
-    "name": "Project",
-    "description": "A test project.",
-    "status": "Planning"
-}
 
 ###
 # ==========================================================
