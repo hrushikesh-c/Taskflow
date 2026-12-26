@@ -56,7 +56,7 @@ Request flow: Controller -> Service (behind an interface) -> `TaskflowDbContext`
 - **Services** take and return entities. "Not found" is `null` or `false`, which the controller turns into a 404. Register them as scoped in `Program.cs`.
 - **No repository layer.** `DbContext` already does that job.
 - **Never return entities from the API.** Use `XxxRequest` / `XxxResponse` in `DTOs/<Feature>/`, validated with data annotations.
-- **Responses** are the DTO itself, with no wrapper. Lists that can grow use `PagedResponse<T>`. Deletes return 204. For a 404, return `Problem(detail: ..., statusCode: ...)`, not `NotFound()`.
+- **Responses** are the DTO itself, with no wrapper. Lists that can grow use `PagedResponse<T>`: take a `PaginationParameters` and end the ordered query with `ToPagedResponseAsync`. Deletes return 204. For a 404, return `Problem(detail: ..., statusCode: ...)`, not `NotFound()`.
 - **Nested resources** must be queried by both IDs (`taskItemId` and `projectId`), as `TaskItemService` does.
 - **EF Core:** async calls only, `AsNoTracking()` for reads, filter and page in the database, and always order before paging.
 - **Dates** are UTC and stored as `timestamp with time zone`.
@@ -93,7 +93,7 @@ Every error is `ProblemDetails` (`application/problem+json`) with the correlatio
 This order takes precedence over the README roadmap.
 
 1. **Tests:** project setup (done), then endpoint tests written with each contract change below
-2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors (done), drop `ApiResponse<T>` (done), routes (done), queries, UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
+2. **API contract redesign**, in small PRs, in this order, each with tests: status enums (done), code style (done), ProblemDetails for errors (done), drop `ApiResponse<T>` (done), routes (done), queries (done), UUIDv7 IDs and schema. Then platform hygiene and one PR per known issue
 3. **JWT authentication**, with tests
 4. **Angular frontend:** login, then projects, then tasks
 
@@ -130,8 +130,7 @@ Settle each one before building on it.
 Mostly found by reading the code. Reproduce each with a failing test before fixing it. Remove it from this list once fixed.
 
 - **Due dates:** a `dueDate` without `Z` (e.g. `2026-12-15`) or with an offset returns 500 (confirmed), because Npgsql accepts only UTC `DateTime` for `timestamp with time zone`. Decide whether a due date should be `DateOnly`.
-- **Paging overflow:** in `ProjectService`, `(PageNumber - 1) * PageSize` can overflow `int` for a huge page number. That gives a negative OFFSET, which PostgreSQL rejects (500, confirmed).
-- **Numeric status filter:** `GET /api/v1/projects?status=1` is accepted, while request bodies reject numeric statuses with a 400.
+- **Numeric enum values in query strings:** `GET /api/v1/projects` accepts numbers for `status`, `sortBy` and `sortOrder` (e.g. `status=1`), while request bodies reject numeric statuses with a 400.
 - **Length limits** exist only on DTOs. The database columns are unbounded `text`.
 - **Route constraints:** `PUT` and `DELETE /api/v1/projects/{id}` use `{id:int}`, while `GET` uses `{id:int:min(1)}`, so for `id = 0` only `PUT` and `DELETE` return a `detail`.
 - **Lost updates:** no concurrency token, so concurrent `PUT`s silently overwrite each other.

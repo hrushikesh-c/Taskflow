@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Tasks;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
@@ -55,18 +56,25 @@ public class TaskItemsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<TaskItemResponse>>> GetAll([FromRoute] int projectId)
+    public async Task<ActionResult<PagedResponse<TaskItemResponse>>> GetAll([FromRoute] int projectId, [FromQuery] PaginationParameters pagination)
     {
-        var taskItems = await _taskItemService.GetAllByProjectIdAsync(projectId);
+        var pagedTaskItems = await _taskItemService.GetAllByProjectIdAsync(projectId, pagination);
 
-        if (taskItems is null)
+        if (pagedTaskItems is null)
         {
             return Problem(detail: "Project not found.", statusCode: StatusCodes.Status404NotFound);
         }
 
-        var response = taskItems.Select(MapToResponse).ToList();
+        var pagedResponse = new PagedResponse<TaskItemResponse>
+        {
+            Items = pagedTaskItems.Items.Select(MapToResponse).ToList(),
+            PageNumber = pagedTaskItems.PageNumber,
+            PageSize = pagedTaskItems.PageSize,
+            TotalRecords = pagedTaskItems.TotalRecords,
+            TotalPages = pagedTaskItems.TotalPages
+        };
 
-        return Ok(response);
+        return Ok(pagedResponse);
     }
 
     [HttpGet("{taskItemId:int:min(1)}")]

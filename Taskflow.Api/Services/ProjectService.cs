@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Taskflow.Api.Data;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
+using Taskflow.Api.Extensions;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -36,41 +37,24 @@ public class ProjectService : IProjectService
             projects = projects.Where(project => project.Status == status);
         }
 
-        projects = query.SortBy?.ToLowerInvariant() switch
-        {
-            "name" => string.Equals(
-                query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
-                    ? projects.OrderByDescending(p => p.Name).ThenBy(p => p.Id)
-                    : projects.OrderBy(p => p.Name).ThenBy(p => p.Id),
-            "status" => string.Equals(
-                query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
-                    ? projects.OrderByDescending(p => p.Status).ThenBy(p => p.Id)
-                    : projects.OrderBy(p => p.Status).ThenBy(p => p.Id),
-            "createdatutc" => string.Equals(
-                query.SortOrder, "desc", StringComparison.OrdinalIgnoreCase)
-                    ? projects.OrderByDescending(p => p.CreatedAtUtc).ThenBy(p => p.Id)
-                    : projects.OrderBy(p => p.CreatedAtUtc).ThenBy(p => p.Id),
+        bool descending = query.SortOrder == SortOrder.Desc;
 
+        // Ties are broken by ID, so a project can't appear on two pages or on none
+        projects = query.SortBy switch
+        {
+            ProjectSortBy.Name => descending
+                ? projects.OrderByDescending(p => p.Name).ThenBy(p => p.Id)
+                : projects.OrderBy(p => p.Name).ThenBy(p => p.Id),
+            ProjectSortBy.Status => descending
+                ? projects.OrderByDescending(p => p.Status).ThenBy(p => p.Id)
+                : projects.OrderBy(p => p.Status).ThenBy(p => p.Id),
+            ProjectSortBy.CreatedAtUtc => descending
+                ? projects.OrderByDescending(p => p.CreatedAtUtc).ThenBy(p => p.Id)
+                : projects.OrderBy(p => p.CreatedAtUtc).ThenBy(p => p.Id),
             _ => projects.OrderBy(p => p.Id)
         };
 
-        int totalRecords = await projects.CountAsync();
-
-        int totalPages = (int)Math.Ceiling(totalRecords / (double)query.PageSize);
-
-        var pagedProjects = await projects
-            .Skip((query.PageNumber - 1) * query.PageSize)
-            .Take(query.PageSize)
-            .ToListAsync();
-
-        return new PagedResponse<Project>
-        {
-            Items = pagedProjects,
-            PageNumber = query.PageNumber,
-            PageSize = query.PageSize,
-            TotalRecords = totalRecords,
-            TotalPages = totalPages
-        };
+        return await projects.ToPagedResponseAsync(query);
     }
 
     public async Task<Project?> GetByIdAsync(int id)
