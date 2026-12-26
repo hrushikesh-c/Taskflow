@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Taskflow.Api.Data;
 using Taskflow.Api.DTOs.Common;
 using Taskflow.Api.DTOs.Projects;
+using Taskflow.Api.Extensions;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -53,23 +54,7 @@ public class ProjectService : IProjectService
             _ => projects.OrderBy(p => p.Id)
         };
 
-        int totalRecords = await projects.CountAsync();
-
-        int totalPages = (int)Math.Ceiling(totalRecords / (double)query.PageSize);
-
-        var pagedProjects = await projects
-            .Skip((query.PageNumber - 1) * query.PageSize)
-            .Take(query.PageSize)
-            .ToListAsync();
-
-        return new PagedResponse<Project>
-        {
-            Items = pagedProjects,
-            PageNumber = query.PageNumber,
-            PageSize = query.PageSize,
-            TotalRecords = totalRecords,
-            TotalPages = totalPages
-        };
+        return await projects.ToPagedResponseAsync(query);
     }
 
     public async Task<Project?> GetByIdAsync(int id)

@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Taskflow.Api.Data;
+using Taskflow.Api.DTOs.Common;
+using Taskflow.Api.Extensions;
 using Taskflow.Api.Models;
 using Taskflow.Api.Services.Interfaces;
 
@@ -30,19 +32,18 @@ public class TaskItemService : ITaskItemService
         return taskItem;
     }
 
-    public async Task<List<TaskItem>?> GetAllByProjectIdAsync(int projectId)
+    public async Task<PagedResponse<TaskItem>?> GetAllByProjectIdAsync(int projectId, PaginationParameters pagination)
     {
-        var project = await _context.Projects
-            .AsNoTracking()
-            .Include(p => p.TaskItems)
-            .FirstOrDefaultAsync(p => p.Id == projectId);
+        bool projectExists = await _context.Projects.AnyAsync(p => p.Id == projectId);
 
-        if (project is null)
+        if (!projectExists)
             return null;
 
-        return project.TaskItems
+        return await _context.TaskItems
+            .AsNoTracking()
+            .Where(i => i.ProjectId == projectId)
             .OrderBy(i => i.Id)
-            .ToList();
+            .ToPagedResponseAsync(pagination);
     }
 
     public async Task<TaskItem?> GetByIdAsync(int projectId, int taskItemId)
