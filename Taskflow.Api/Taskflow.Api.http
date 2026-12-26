@@ -50,7 +50,7 @@ Content-Type: application/json
     "title": "Write tests",
     "description": "Write the integration tests.",
     "status": "Pending",
-    "dueDate": "2027-01-15T00:00:00Z"
+    "dueDate": "2027-01-15"
 }
 
 ###
@@ -361,6 +361,17 @@ Content-Type: application/json
 # POST /api/v1/projects/{projectId}/tasks
 # ==========================================================
 
+### [201] Create task - with a due date
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Task with a due date",
+    "description": "Write the integration tests.",
+    "status": "Pending",
+    "dueDate": "2026-12-15"
+}
+
 ### [201] Create task - no status or due date, status defaults to Pending
 POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
@@ -445,6 +456,17 @@ Content-Type: application/json
     "dueDate": null
 }
 
+### [400] Create task - due date with a time
+POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Due date with a time",
+    "description": "Write the integration tests.",
+    "status": "Pending",
+    "dueDate": "2026-12-15T10:00:00+05:30"
+}
+
 ### [400] Create task - due date is not a date
 POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
 Content-Type: application/json
@@ -514,7 +536,7 @@ Content-Type: application/json
     "title": "Write more tests",
     "description": "Updated description.",
     "status": "InProgress",
-    "dueDate": "2027-02-01T00:00:00Z"
+    "dueDate": "2027-02-01"
 }
 
 ### [200] Get task - shows the update was saved
@@ -602,28 +624,6 @@ X-Correlation-ID: not-a-guid
 # The status in each title is what the API returns now.
 # Update the title when the issue is fixed.
 # ==========================================================
-
-### [500] Due date without Z - should not be a 500
-POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
-Content-Type: application/json
-
-{
-    "title": "Due date without Z",
-    "description": "Write the integration tests.",
-    "status": "Pending",
-    "dueDate": "2026-12-15"
-}
-
-### [500] Due date with an offset - should not be a 500
-POST {{baseUrl}}/api/v1/projects/{{projectId}}/tasks
-Content-Type: application/json
-
-{
-    "title": "Due date with offset",
-    "description": "Write the integration tests.",
-    "status": "Pending",
-    "dueDate": "2026-12-15T10:00:00+05:30"
-}
 
 ### [200] Numeric status in the query string - accepted here, but rejected in a request body
 GET {{baseUrl}}/api/v1/projects?status=1

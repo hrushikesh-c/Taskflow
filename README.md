@@ -79,6 +79,8 @@ Values are case-insensitive. Unknown values and numbers out of range return `400
 
 `GET /api/v1/projects/{projectId}/tasks` accepts `pageNumber` and `pageSize` with the same limits, and returns tasks in ID order, oldest first.
 
+`dueDate` is optional and is a calendar day, such as `2026-12-15`. A value with a time returns `400 Bad Request`.
+
 ### Example responses
 
 `GET /api/v1/projects` returns `200 OK`:

@@ -26,4 +26,34 @@ public class CreateTaskItemTests : IntegrationTestBase
             Assert.That(response.Headers.Location?.AbsolutePath, Is.EqualTo($"{url}/{created.Id}"));
         }
     }
+
+    [Test]
+    public async Task Create_WithPlainDueDate_StoresTheSameDay()
+    {
+        ProjectResponse project = await Client.CreateProjectAsync();
+
+        HttpResponseMessage response = await Client.PostRawJsonAsync(
+            $"/api/v1/projects/{project.Id}/tasks",
+            """{"title":"Task","description":"A test task.","dueDate":"2026-12-15"}""");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
+
+        // Read it back: the POST response comes from memory, not from the database.
+        string body = await Client.GetStringAsync(response.Headers.Location);
+        Assert.That(body, Does.Contain("\"dueDate\":\"2026-12-15\""));
+    }
+
+    // A due date is a calendar day, so a time is rejected instead of being dropped silently.
+    [TestCase("2026-12-15T00:00:00Z")]
+    [TestCase("2026-12-15T10:00:00+05:30")]
+    [TestCase("2026-12-15T10:00:00")]
+    public async Task Create_WithTimeInDueDate_ReturnsBadRequest(string dueDate)
+    {
+        ProjectResponse project = await Client.CreateProjectAsync();
+        string json = $$"""{"title":"Task","description":"A test task.","dueDate":"{{dueDate}}"}""";
+
+        HttpResponseMessage response = await Client.PostRawJsonAsync($"/api/v1/projects/{project.Id}/tasks", json);
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+    }
 }

@@ -15,5 +15,5 @@ public class CreateTaskItemRequest
 
     public TaskItemStatus Status { get; set; } = TaskItemStatus.Pending;
 
-    public DateTime? DueDate { get; set; }
+    public DateOnly? DueDate { get; set; }
 }
